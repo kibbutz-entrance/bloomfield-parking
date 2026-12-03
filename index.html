@@ -71,7 +71,7 @@ html[dir=rtl] .nav .hb svg{transform:scaleX(-1)}
 .datepill>svg:first-child{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--acc);color:#fff}
 .datepill>svg:first-child{animation:calendarPulse 3.2s ease-in-out .7s infinite}
 /* Gentle hint shown instead of the pulse when the date pill is scrolled out of view. */
-.dhint{position:fixed;right:0;top:50%;z-index:20;display:flex;flex-direction:column;width:128px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-right:0;border-radius:18px 0 0 18px;box-shadow:0 6px 24px rgba(0,0,0,.14);opacity:0;transform:translate(24px,-50%);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.dhint{position:fixed;right:0;top:50%;z-index:20;display:flex;flex-direction:column;width:128px;background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-right:0;border-radius:18px 0 0 18px;box-shadow:0 6px 24px rgba(0,0,0,.14);opacity:0;transform:translate(24px,-50%);pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease)}
 .dhint.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
 .dhint button{border:0;background:none;color:inherit}
 .dhint .go2{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 12px 14px;font-size:14px;font-weight:500;line-height:1.3;text-align:center}
@@ -79,7 +79,7 @@ html[dir=rtl] .nav .hb svg{transform:scaleX(-1)}
 .dhint .x{position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;color:var(--mute);display:grid;place-items:center}
 .dhint .x svg{width:12px;height:12px}
 /* One medium-gentle pulse on the date pill, played after tapping the hint and scrolling up. */
-.datepill.pulse1{animation:softPulse .9s ease-in-out 1;border-color:var(--acc)}
+.datepill.pulse1{z-index:11;animation:softPulse .9s ease-in-out 1;border-color:var(--acc)}
 @keyframes softPulse{0%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 45%,transparent)}45%{transform:scale(1.08);box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 18%,transparent)}100%{transform:scale(1);box-shadow:0 0 0 18px color-mix(in srgb,var(--acc) 0%,transparent)}}
 @keyframes calendarPulse{0%,65%,100%{transform:scale(1);box-shadow:0 0 0 0 transparent}30%{transform:scale(1.055);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 12%,transparent)}}
 :root{--acc:#5b7cfa}
@@ -254,7 +254,6 @@ function render(){
   $("morelots").onclick=()=>$("lots").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-const pillVisible=()=>{const r=document.querySelector(".datepill")?.getBoundingClientRect();return !!r&&r.bottom>64&&r.top<innerHeight};
 const hintEl=document.createElement("div");hintEl.className="dhint";hintEl.setAttribute("role","status");document.body.appendChild(hintEl);
 const hideHint=()=>hintEl.classList.remove("on");
 const stopNudge=()=>{hideHint();nudge=2};
@@ -280,11 +279,8 @@ function showHint(){
   requestAnimationFrame(()=>hintEl.classList.add("on"));
   setTimeout(()=>{if(nudge===3)stopNudge()},12000);
 }
-// After 5s without touching the date controls, offer a small side hint whenever the date pill is out of view (once per visit).
-const loadedAt=performance.now();
-const maybeHint=()=>{if(nudge!==0||performance.now()-loadedAt<5000||pillVisible())return;nudge=3;showHint()};
-window.addEventListener("scroll",()=>{if(nudge===3&&hintEl.classList.contains("on")&&pillVisible())stopNudge();else maybeHint()},{passive:true});
-setTimeout(maybeHint,5000);
+// 5s after load, if the date controls were not touched, offer the side hint (once per visit, whether or not the pill is on screen).
+setTimeout(()=>{if(nudge===0){nudge=3;showHint()}},5000);
 $("app").addEventListener("pointerdown",e=>{if(e.target.closest(".datepill,[data-nav],[data-d]"))stopNudge()});
 $("app").addEventListener("keydown",e=>{if(e.target.closest?.(".datepill"))stopNudge()});
 $("app").addEventListener("focusin",e=>{if(e.target.closest?.(".datepill"))stopNudge()});
