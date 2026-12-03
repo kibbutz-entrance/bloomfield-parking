@@ -104,16 +104,15 @@ main{max-width:520px;margin:0 auto;padding:0 16px}
 .more svg{width:20px;height:20px;animation:nudge 2s ease-in-out infinite}
 .mores{margin:auto 0 0;display:flex;justify-content:center;gap:4px}
 .mores .more{margin:0}
-.lots .row{align-items:center}
+.lots .row{align-items:flex-start}
 .pk{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:22px;font-weight:700;line-height:1}
 .pk.rail{background:var(--red)}
 .pk svg{width:24px;height:24px}
-.info .wk{font-size:17px;font-weight:600;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
-.info .hr{font-size:12px;color:var(--mute)}
-.info .hr.off{color:var(--red-ink);font-weight:500}
-.row.dim .pk{opacity:.4}
+.info .a{font-size:13px;color:var(--mute)}
+.info .p{font-size:13px;margin-top:2px}
 .go{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:36px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:14px;font-weight:600;text-decoration:none}
 .go:active{transform:scale(.95)}
+.note{margin:8px 4px 0;font-size:12px;color:var(--mute)}
 @keyframes nudge{50%{transform:translateY(4px)}}
 
 h2{font-size:15px;font-weight:600;margin:24px 4px 10px;color:var(--mute);scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
@@ -144,8 +143,8 @@ h2{font-size:15px;font-weight:600;margin:24px 4px 10px;color:var(--mute);scroll-
 <script src="data.js?v=20261129b"></script>
 <script>
 const TX={
-he:{title:"יש חניה ליד חלל \"הקיבוץ\"?",today:"היום",tom:"מחר",other:"יום אחר",pre:"כנראה",free:"יש חניה",block:"אין חניה",unknown:"לא בטוח",loading:"בודק מידע",checking:"בודק את לוחות האירועים",nogame:"לא נמצא אירוע בבלומפילד",next:"האירוע הבא:",between:"בין {a} ל-{b}",timeTbd:"השעה עוד לא סופית",game:"אירוע ב-",backToday:"חזרה להיום",prev:"היום הקודם",nxt:"היום הבא",upc:"האירועים הקרובים",lots:"חניונים קרובים",nav:"ניווט",walk:"מסלול",walkMin:"{n} דק׳ הליכה",meters:"{n} מ׳",closedNow:"סגור עכשיו",none:"אין כרגע אירועים ברשימה",upd:"עודכן",estimate:"הערכה לפי אירועים שפורסמו בבלומפילד",nextDay:"למחרת",horizon:"התאריך רחוק מדי לדעת",stale:"לא הצלחתי לבדוק מספיק לוחות אירועים",unavailable:"לא הצלחתי לקבל מידע עדכני",never:"טרם",lang:"EN",loc:"he-IL"},
-en:{title:"Is there parking near the \"HaKibbutz\" space?",today:"Today",tom:"Tomorrow",other:"Other day",pre:"Probably",free:"parking available",block:"no parking",unknown:"Not sure",loading:"Checking schedules",checking:"Checking published event schedules",nogame:"No event found at Bloomfield",next:"Next event:",between:"between {a} and {b}",timeTbd:"Time not final yet",game:"Event at ",backToday:"Back to today",prev:"Previous day",nxt:"Next day",upc:"Upcoming events",lots:"Nearby parking lots",nav:"Navigate",walk:"Route",walkMin:"{n} min walk",meters:"{n} m",closedNow:"Closed now",none:"No events currently listed",upd:"Updated",estimate:"Estimate based on events published for Bloomfield",nextDay:"next day",horizon:"Too far ahead to tell",stale:"Could not check enough event schedules",unavailable:"Could not obtain current information",never:"not yet",lang:"עב",loc:"en-GB"}};
+he:{title:"יש חניה ליד חלל \"הקיבוץ\"?",today:"היום",tom:"מחר",other:"יום אחר",pre:"כנראה",free:"יש חניה",block:"אין חניה",unknown:"לא בטוח",loading:"בודק מידע",checking:"בודק את לוחות האירועים",nogame:"לא נמצא אירוע בבלומפילד",next:"האירוע הבא:",between:"בין {a} ל-{b}",timeTbd:"השעה עוד לא סופית",game:"אירוע ב-",backToday:"חזרה להיום",prev:"היום הקודם",nxt:"היום הבא",upc:"האירועים הקרובים",lots:"חניונים קרובים",nav:"ניווט",walk:"מסלול",rail:"בלי רכב: רכבת קלה",railName:"תחנת אליפלט (הקו האדום)",railWalk:"כ־9 דקות הליכה קלה",lotsNote:"מחירים ושעות לפי השילוט בכניסה. ביום אירוע החניונים מתמלאים מוקדם.",none:"אין כרגע אירועים ברשימה",upd:"עודכן",estimate:"הערכה לפי אירועים שפורסמו בבלומפילד",nextDay:"למחרת",horizon:"התאריך רחוק מדי לדעת",stale:"לא הצלחתי לבדוק מספיק לוחות אירועים",unavailable:"לא הצלחתי לקבל מידע עדכני",never:"טרם",lang:"EN",loc:"he-IL"},
+en:{title:"Is there parking near the \"HaKibbutz\" space?",today:"Today",tom:"Tomorrow",other:"Other day",pre:"Probably",free:"parking available",block:"no parking",unknown:"Not sure",loading:"Checking schedules",checking:"Checking published event schedules",nogame:"No event found at Bloomfield",next:"Next event:",between:"between {a} and {b}",timeTbd:"Time not final yet",game:"Event at ",backToday:"Back to today",prev:"Previous day",nxt:"Next day",upc:"Upcoming events",lots:"Nearby parking lots",nav:"Navigate",walk:"Route",rail:"No car: light rail",railName:"Elifelet station (Red Line)",railWalk:"about a 9-minute easy walk",lotsNote:"Prices and hours follow the signs at the entrance. On event days lots fill up early.",none:"No events currently listed",upd:"Updated",estimate:"Estimate based on events published for Bloomfield",nextDay:"next day",horizon:"Too far ahead to tell",stale:"Could not check enough event schedules",unavailable:"Could not obtain current information",never:"not yet",lang:"עב",loc:"en-GB"}};
 let DATA=null,G=[],loading=true,LAST_STATE="";
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -171,31 +170,25 @@ const I={
  nxt:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
  rail:'<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 17l-2 4M15 17l2 4M10 14h.01M14 14h.01"/></svg>'};
 
-// Ways to arrive near Kibbutz Galuyot 21, shown with walking distance/time only.
-// Lots: ahuzot.co.il (IDs 56, 32), henyonim.com, greenparking.co.il, checked 3 Dec 2026.
-// m = walking meters, min = walking minutes to the door. hours = [open,close] "HH:MM" only for
-// lots that are not open around the clock; such lots show their hours, and "closed" outside them.
+// Public lots closest to Kibbutz Galuyot 21. Sources: ahuzot.co.il lot pages (IDs 56, 32),
+// henyonim.com (HaYesod 8, Bloomfield Police), checked 3 Dec 2026. Prices change: keep text short.
 const DEST="קיבוץ גלויות 21, תל אביב-יפו";
-const OPTIONS=[
- {he:"חניון אבולעפיה",en:"Abulafia lot",q:"קיבוץ גלויות 32, תל אביב-יפו",m:null,min:null},
- {he:"חניון מרכזים",en:"Merkazim lot",q:"הזרם 12, תל אביב-יפו",m:null,min:null},
- {he:"חניון היסוד 8",en:"HaYesod 8 lot",q:"היסוד 8, תל אביב-יפו",m:null,min:null},
- {he:"חניון בלומפילד משטרה",en:"Bloomfield Police lot",q:"עציון גבר 7, תל אביב-יפו",m:null,min:null},
- {rail:1,he:"רכבת קלה · אליפלט",en:"Light rail · Elifelet",q:"תחנת אליפלט, תל אביב-יפו",m:null,min:9}];
+const LOTS=[
+ {he:"חניון אבולעפיה",en:"Abulafia lot",ah:"קיבוץ גלויות 32",ae:"Kibbutz Galuyot 32",ph:"הכי קרוב, באותו רחוב · 90 מקומות",pe:"Closest, on the same street · 90 spaces",q:"קיבוץ גלויות 32, תל אביב-יפו"},
+ {he:"חניון מרכזים (בלומפילד)",en:"Merkazim lot (Bloomfield)",ah:"הזרם 12",ae:"HaZerem 12",ph:"24/7 · ‏36 ₪ ליממה · 75% הנחה לתושבי ת״א",pe:"24/7 · ₪36 per day · 75% off for Tel Aviv residents",q:"הזרם 12, תל אביב-יפו"},
+ {he:"חניון היסוד 8",en:"HaYesod 8 lot",ah:"היסוד 8",ae:"HaYesod 8",ph:"15 ₪ לשעה · עד 36 ₪ ליום",pe:"₪15 per hour · up to ₪36 per day",q:"היסוד 8, תל אביב-יפו"},
+ {he:"חניון בלומפילד משטרה",en:"Bloomfield Police lot",ah:"עציון גבר 7",ae:"Etzion Gever 7",ph:"חניון פתוח · ‏20 ₪ שעה ראשונה · עד 54 ₪ ליום",pe:"Open-air · ₪20 first hour · up to ₪54 per day",q:"עציון גבר 7, תל אביב-יפו"}];
 const waze=q=>"https://waze.com/ul?q="+encodeURIComponent(q)+"&navigate=yes";
-const walkTo=q=>"https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+encodeURIComponent(q)+"&destination="+encodeURIComponent(DEST);
-const nowHM=()=>new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Jerusalem",hour:"2-digit",minute:"2-digit",hour12:false});
-const isOpen=([a,b],t)=>a<=b?t>=a&&t<b:t>=a||t<b;
+const walkRoute="https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+encodeURIComponent("תחנת אליפלט, תל אביב-יפו")+"&destination="+encodeURIComponent(DEST);
 function lotsHTML(){
-  const en=lang==="en",today=sel===TODAY,t=nowHM();
-  const rows=OPTIONS.slice().sort((x,y)=>(x.min??99)-(y.min??99)).map(o=>{
-    const walk=o.min==null?"":`<div class="wk">${T("walkMin").replace("{n}",o.min)}${o.m?` · ${T("meters").replace("{n}",o.m)}`:""}</div>`;
-    const closed=o.hours&&today&&!isOpen(o.hours,t);
-    const hrs=o.hours?`<div class="hr${closed?" off":""}">${closed?T("closedNow")+" · ":""}<bdi>${o.hours[0]}–${o.hours[1]}</bdi></div>`:"";
-    return `<div class="row${closed?" dim":""}"><div class="pk${o.rail?" rail":""}" aria-hidden="true">${o.rail?I.rail:"P"}</div>
-      <div class="info"><div class="t">${esc(en?o.en:o.he)}</div>${walk}${hrs}</div>
-      <a class="go" href="${o.rail?walkTo(o.q):waze(o.q)}" target="_blank" rel="noopener" aria-label="${T(o.rail?"walk":"nav")}: ${esc(en?o.en:o.he)}">${T(o.rail?"walk":"nav")}</a></div>`}).join("");
-  return `<h2 id="lots">${T("lots")}</h2><div class="list lots">${rows}</div>`;
+  const en=lang==="en";
+  const rows=LOTS.map(l=>`<div class="row"><div class="pk" aria-hidden="true">P</div>
+      <div class="info"><div class="t">${esc(en?l.en:l.he)}</div><div class="a">${esc(en?l.ae:l.ah)}</div><div class="p">${esc(en?l.pe:l.ph)}</div></div>
+      <a class="go" href="${waze(l.q)}" target="_blank" rel="noopener" aria-label="${T("nav")}: ${esc(en?l.en:l.he)}">${T("nav")}</a></div>`).join("");
+  const rail=`<div class="row"><div class="pk rail" aria-hidden="true">${I.rail}</div>
+      <div class="info"><div class="t">${T("rail")}</div><div class="a">${T("railName")}</div><div class="p">${T("railWalk")}</div></div>
+      <a class="go" href="${walkRoute}" target="_blank" rel="noopener">${T("walk")}</a></div>`;
+  return `<h2 id="lots">${T("lots")}</h2><div class="list lots">${rows}${rail}</div><p class="note">${T("lotsNote")}</p>`;
 }
 function updatedLine(){
   const updated=DATA?.updated?new Date(DATA.updated).toLocaleString(T("loc"),{timeZone:"Asia/Jerusalem",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):T("never");
