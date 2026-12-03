@@ -112,6 +112,7 @@ main{max-width:520px;margin:0 auto;padding:0 16px}
 .pk{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:22px;font-weight:700;line-height:1}
 .pk.rail{background:var(--red)}
 .pk svg{width:24px;height:24px}
+.lots a.info{color:inherit;text-decoration:none;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
 .info .wk{font-size:17px;font-weight:600;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
 
 .go{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:36px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:14px;font-weight:600;text-decoration:none}
@@ -179,17 +180,17 @@ const I={
 // Yuval's research, 11 min is the measured route to the station, so it shows as a range.
 const DEST="32.05304,34.76603";
 const OPTIONS=[
- {he:"חניון מרכזים",en:"Merkazim lot",q:"הזרם 12, תל אביב-יפו",m:330,min:4},
- {he:"חניון אבולעפיה",en:"Abulafia lot",q:"קיבוץ גלויות 32, תל אביב-יפו",m:480,min:6},
- {he:"חניון היסוד 8",en:"HaYesod 8 lot",q:"היסוד 8, תל אביב-יפו",m:610,min:8},
- {he:"חניון בלומפילד משטרה",en:"Bloomfield Police lot",q:"עציון גבר 7, תל אביב-יפו",m:620,min:8},
+ {he:"חניון מרכזים",en:"Merkazim lot",q:"הזרם 12, תל אביב-יפו",url:"https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=32",m:330,min:4},
+ {he:"חניון אבולעפיה",en:"Abulafia lot",q:"קיבוץ גלויות 32, תל אביב-יפו",url:"https://www.ahuzot.co.il/Parking/ParkingDetails/?ID=56",m:480,min:6},
+ {he:"חניון היסוד 8",en:"HaYesod 8 lot",q:"היסוד 8, תל אביב-יפו",url:"https://centralpark.co.il/parking/22",m:610,min:8},
+ {he:"חניון בלומפילד משטרה",en:"Bloomfield Police lot",q:"עציון גבר 7, תל אביב-יפו",url:"https://www.greenparking.co.il/parkings/%D7%91%D7%9C%D7%95%D7%9E%D7%A4%D7%99%D7%9C%D7%93-%D7%9E%D7%A9%D7%98%D7%A8%D7%94/",m:620,min:8},
  {rail:1,he:"רכבת קלה · אליפלט",en:"Light rail · Elifelet",q:"תחנת אליפלט, תל אביב-יפו",m:880,min:"9–11"}];
 const waze=q=>"https://waze.com/ul?q="+encodeURIComponent(q)+"&navigate=yes";
 const walkTo=q=>"https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+encodeURIComponent(q)+"&destination="+DEST;
 function lotsHTML(){
   const en=lang==="en";
   const rows=OPTIONS.map(o=>`<div class="row"><div class="pk${o.rail?" rail":""}" aria-hidden="true">${o.rail?I.rail:"P"}</div>
-      <div class="info"><div class="t">${esc(en?o.en:o.he)}</div><div class="wk">${T("walkMin").replace("{n}",`<bdi>${o.min}</bdi>`)} · ${T("meters").replace("{n}",`<bdi>${o.m}</bdi>`)}</div></div>
+      <a class="info" href="${o.url||walkTo(o.q)}" target="_blank" rel="noopener"><div class="t">${esc(en?o.en:o.he)}</div><div class="wk">${T("walkMin").replace("{n}",`<bdi>${o.min}</bdi>`)} · ${T("meters").replace("{n}",`<bdi>${o.m}</bdi>`)}</div></a>
       <a class="go" href="${o.rail?walkTo(o.q):waze(o.q)}" target="_blank" rel="noopener" aria-label="${T(o.rail?"walk":"nav")}: ${esc(en?o.en:o.he)}">${T(o.rail?"walk":"nav")}</a></div>`).join("");
   return `<h2 id="lots">${T("lots")}</h2><div class="list lots">${rows}</div>`;
 }
