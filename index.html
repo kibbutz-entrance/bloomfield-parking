@@ -102,9 +102,19 @@ main{max-width:520px;margin:0 auto;padding:0 16px}
 .sm{font-size:13px;color:var(--mute);margin-top:14px}
 .more{margin:auto 0 0;border:0;background:none;color:var(--mute);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;align-self:center}
 .more svg{width:20px;height:20px;animation:nudge 2s ease-in-out infinite}
+.mores{margin:auto 0 0;display:flex;justify-content:center;gap:4px}
+.mores .more{margin:0}
+.lots .row{align-items:center}
+.pk{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:22px;font-weight:700;line-height:1}
+.pk.rail{background:var(--red)}
+.pk svg{width:24px;height:24px}
+.info .wk{font-size:17px;font-weight:600;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+
+.go{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:36px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-size:14px;font-weight:600;text-decoration:none}
+.go:active{transform:scale(.95)}
 @keyframes nudge{50%{transform:translateY(4px)}}
 
-h2{font-size:15px;font-weight:600;margin:24px 4px 10px;color:var(--mute)}
+h2{font-size:15px;font-weight:600;margin:24px 4px 10px;color:var(--mute);scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
 .list{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;background:none;border:0;border-bottom:1px solid var(--line);text-align:start;transition:background .2s}
 .row:last-child{border-bottom:0}
@@ -132,8 +142,8 @@ h2{font-size:15px;font-weight:600;margin:24px 4px 10px;color:var(--mute)}
 <script src="data.js?v=20261129b"></script>
 <script>
 const TX={
-he:{title:"יש חניה ליד חלל \"הקיבוץ\"?",today:"היום",tom:"מחר",other:"יום אחר",pre:"כנראה",free:"יש חניה",block:"אין חניה",unknown:"לא בטוח",loading:"בודק מידע",checking:"בודק את לוחות האירועים",nogame:"לא נמצא אירוע בבלומפילד",next:"האירוע הבא:",between:"בין {a} ל-{b}",timeTbd:"השעה עוד לא סופית",game:"אירוע ב-",backToday:"חזרה להיום",prev:"היום הקודם",nxt:"היום הבא",upc:"האירועים הקרובים",none:"אין כרגע אירועים ברשימה",upd:"עודכן",estimate:"הערכה לפי אירועים שפורסמו בבלומפילד",nextDay:"למחרת",horizon:"התאריך רחוק מדי לדעת",stale:"לא הצלחתי לבדוק מספיק לוחות אירועים",unavailable:"לא הצלחתי לקבל מידע עדכני",never:"טרם",lang:"EN",loc:"he-IL"},
-en:{title:"Is there parking near the \"HaKibbutz\" space?",today:"Today",tom:"Tomorrow",other:"Other day",pre:"Probably",free:"parking available",block:"no parking",unknown:"Not sure",loading:"Checking schedules",checking:"Checking published event schedules",nogame:"No event found at Bloomfield",next:"Next event:",between:"between {a} and {b}",timeTbd:"Time not final yet",game:"Event at ",backToday:"Back to today",prev:"Previous day",nxt:"Next day",upc:"Upcoming events",none:"No events currently listed",upd:"Updated",estimate:"Estimate based on events published for Bloomfield",nextDay:"next day",horizon:"Too far ahead to tell",stale:"Could not check enough event schedules",unavailable:"Could not obtain current information",never:"not yet",lang:"עב",loc:"en-GB"}};
+he:{title:"יש חניה ליד חלל \"הקיבוץ\"?",today:"היום",tom:"מחר",other:"יום אחר",pre:"כנראה",free:"יש חניה",block:"אין חניה",unknown:"לא בטוח",loading:"בודק מידע",checking:"בודק את לוחות האירועים",nogame:"לא נמצא אירוע בבלומפילד",next:"האירוע הבא:",between:"בין {a} ל-{b}",timeTbd:"השעה עוד לא סופית",game:"אירוע ב-",backToday:"חזרה להיום",prev:"היום הקודם",nxt:"היום הבא",upc:"האירועים הקרובים",lots:"חניונים קרובים",nav:"ניווט",walk:"מסלול",walkMin:"{n} דק׳ הליכה",meters:"{n} מ׳",none:"אין כרגע אירועים ברשימה",upd:"עודכן",estimate:"הערכה לפי אירועים שפורסמו בבלומפילד",nextDay:"למחרת",horizon:"התאריך רחוק מדי לדעת",stale:"לא הצלחתי לבדוק מספיק לוחות אירועים",unavailable:"לא הצלחתי לקבל מידע עדכני",never:"טרם",lang:"EN",loc:"he-IL"},
+en:{title:"Is there parking near the \"HaKibbutz\" space?",today:"Today",tom:"Tomorrow",other:"Other day",pre:"Probably",free:"parking available",block:"no parking",unknown:"Not sure",loading:"Checking schedules",checking:"Checking published event schedules",nogame:"No event found at Bloomfield",next:"Next event:",between:"between {a} and {b}",timeTbd:"Time not final yet",game:"Event at ",backToday:"Back to today",prev:"Previous day",nxt:"Next day",upc:"Upcoming events",lots:"Nearby parking lots",nav:"Navigate",walk:"Route",walkMin:"{n} min walk",meters:"{n} m",none:"No events currently listed",upd:"Updated",estimate:"Estimate based on events published for Bloomfield",nextDay:"next day",horizon:"Too far ahead to tell",stale:"Could not check enough event schedules",unavailable:"Could not obtain current information",never:"not yet",lang:"עב",loc:"en-GB"}};
 let DATA=null,G=[],loading=true,LAST_STATE="";
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
@@ -156,8 +166,29 @@ const I={
  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
  down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
  prev:'<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',
- nxt:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'};
+ nxt:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+ rail:'<svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 17l-2 4M15 17l2 4M10 14h.01M14 14h.01"/></svg>'};
 
+// Ways to arrive at the entrance (pin: 32.05304,34.76603), shown by walking time only.
+// Routes measured on foot with OpenStreetMap routing, 3 Dec 2026. m = meters, min = minutes.
+// Lot addresses: ahuzot.co.il (IDs 56, 32), henyonim.com, greenparking.co.il. Rail: 9 min is
+// Yuval's research, 11 min is the measured route to the station, so it shows as a range.
+const DEST="32.05304,34.76603";
+const OPTIONS=[
+ {he:"חניון מרכזים",en:"Merkazim lot",q:"הזרם 12, תל אביב-יפו",m:330,min:4},
+ {he:"חניון אבולעפיה",en:"Abulafia lot",q:"קיבוץ גלויות 32, תל אביב-יפו",m:480,min:6},
+ {he:"חניון היסוד 8",en:"HaYesod 8 lot",q:"היסוד 8, תל אביב-יפו",m:610,min:8},
+ {he:"חניון בלומפילד משטרה",en:"Bloomfield Police lot",q:"עציון גבר 7, תל אביב-יפו",m:620,min:8},
+ {rail:1,he:"רכבת קלה · אליפלט",en:"Light rail · Elifelet",q:"תחנת אליפלט, תל אביב-יפו",m:880,min:"9–11"}];
+const waze=q=>"https://waze.com/ul?q="+encodeURIComponent(q)+"&navigate=yes";
+const walkTo=q=>"https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+encodeURIComponent(q)+"&destination="+DEST;
+function lotsHTML(){
+  const en=lang==="en";
+  const rows=OPTIONS.map(o=>`<div class="row"><div class="pk${o.rail?" rail":""}" aria-hidden="true">${o.rail?I.rail:"P"}</div>
+      <div class="info"><div class="t">${esc(en?o.en:o.he)}</div><div class="wk">${T("walkMin").replace("{n}",`<bdi>${o.min}</bdi>`)} · ${T("meters").replace("{n}",`<bdi>${o.m}</bdi>`)}</div></div>
+      <a class="go" href="${o.rail?walkTo(o.q):waze(o.q)}" target="_blank" rel="noopener" aria-label="${T(o.rail?"walk":"nav")}: ${esc(en?o.en:o.he)}">${T(o.rail?"walk":"nav")}</a></div>`).join("");
+  return `<h2 id="lots">${T("lots")}</h2><div class="list lots">${rows}</div>`;
+}
 function updatedLine(){
   const updated=DATA?.updated?new Date(DATA.updated).toLocaleString(T("loc"),{timeZone:"Asia/Jerusalem",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):T("never");
   return `<p class="upd">${T("upd")} ${esc(updated)} · ${T("estimate")}</p>`;
@@ -199,8 +230,9 @@ function render(){
         <button class="hb" type="button" data-nav="1" aria-label="${T("nxt")}"${sel>=MAX?" hidden":""}>${I.nxt}</button></div>
       <div class="badge">${icon}</div><div class="rt${assessment.state==="unknown"?" unknown":""}" role="status">${prefix?`<span class="th">${prefix}</span>`:""}<span>${title}</span></div><div class="win">${win}</div><div class="sm">${tiny}</div>
     </div>
-    <button class="more" id="more" type="button">${T("upc")}${I.down}</button></div>${listHTML()}`;
+    <div class="mores"><button class="more" id="morelots" type="button">${T("lots")}${I.down}</button><button class="more" id="more" type="button">${T("upc")}${I.down}</button></div></div>${lotsHTML()}${listHTML()}`;
   $("more").onclick=()=>$("upc").scrollIntoView({behavior:"smooth",block:"start"});
+  $("morelots").onclick=()=>$("lots").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 $("app").onclick=e=>{
