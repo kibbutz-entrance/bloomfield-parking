@@ -19,11 +19,15 @@ jobs:
               with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
           def geo(q):
               time.sleep(1.2)
-              r=get('https://nominatim.openstreetmap.org/search?'+urllib.parse.urlencode({'q':q,'format':'json','limit':3,'countrycodes':'il'}))
+              if isinstance(q,tuple):
+                  prm={'street':q[0],'city':'תל אביב-יפו','format':'json','limit':5,'countrycodes':'il'}
+              else:
+                  prm={'q':q,'format':'json','limit':3,'countrycodes':'il'}
+              r=get('https://nominatim.openstreetmap.org/search?'+urllib.parse.urlencode(prm))
               return [(float(x['lat']),float(x['lon']),x['display_name'][:110]) for x in r]
           places={
-            'DEST':['דרך קיבוץ גלויות 21, תל אביב-יפו','קיבוץ גלויות 21, תל אביב-יפו','Kibbutz Galuyot Road 21, Tel Aviv'],
-            'abulafia':['דרך קיבוץ גלויות 32, תל אביב-יפו','קיבוץ גלויות 32, תל אביב-יפו'],
+            'DEST':[('21 דרך קיבוץ גלויות',),('21 קיבוץ גלויות',),('21 Kibbutz Galuyot',)],
+            'abulafia':[('32 דרך קיבוץ גלויות',),('32 קיבוץ גלויות',)],
             'merkazim':['הזרם 12, תל אביב-יפו','HaZerem 12, Tel Aviv'],
             'hayesod8':['היסוד 8, תל אביב-יפו','HaYesod 8, Tel Aviv'],
             'police':['עציון גבר 7, תל אביב-יפו','Etzion Gever 7, Tel Aviv'],
@@ -36,8 +40,13 @@ jobs:
                   print('GEO',k,'|',q,'->',res)
                   if res and k not in pts: pts[k]=res[0][:2]
           ov='[out:json][timeout:60];(nwr["name"~"אליפלט|Elifelet|Elipelet"](32.03,34.74,32.07,34.79);nwr["amenity"="parking"](around:800,32.0535,34.7640););out center tags;'
+          data=None
+          for host in ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter']:
+              try:
+                  data=get(host+'?data='+urllib.parse.quote(ov)); break
+              except Exception as e: print('overpass ERR',host,e); time.sleep(3)
           try:
-              data=get('https://overpass-api.de/api/interpreter?data='+urllib.parse.quote(ov))
+              if data is None: raise Exception('no overpass')
               for el in data['elements']:
                   c=el.get('center') or {'lat':el.get('lat'),'lon':el.get('lon')}
                   t=el.get('tags',{})
