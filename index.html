@@ -70,6 +70,9 @@ html[dir=rtl] .nav .hb svg{transform:scaleX(-1)}
 .datepill svg{width:16px;height:16px;color:var(--acc);flex:none}
 .datepill>svg:first-child{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--acc);color:#fff}
 .datepill>svg:first-child{animation:calendarPulse 3.2s ease-in-out .7s infinite}
+/* Attention pulse: plays once per visit, 5s after load, only if the date was never touched. */
+.datepill.nudge{animation:bigPulse .9s ease-in-out 3;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+@keyframes bigPulse{0%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}40%{transform:scale(1.16);box-shadow:0 0 0 14px color-mix(in srgb,var(--acc) 22%,transparent)}100%{transform:scale(1);box-shadow:0 0 0 28px color-mix(in srgb,var(--acc) 0%,transparent)}}
 @keyframes calendarPulse{0%,65%,100%{transform:scale(1);box-shadow:0 0 0 0 transparent}30%{transform:scale(1.055);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 12%,transparent)}}
 :root{--acc:#5b7cfa}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#8aa4ff}}
@@ -133,7 +136,8 @@ h2{font-size:15px;font-weight:600;margin:24px 4px 10px;color:var(--mute);scroll-
 .upd{margin:16px 0 40px;text-align:center;font-size:12px;color:var(--mute)}
 .win{max-width:100%}
 .rt.unknown{font-size:30px}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.datepill.nudge{animation:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent)}}
 </style>
 </head>
 <body>
@@ -159,6 +163,7 @@ let upcoming=[];
 let lang="he";
 try{lang=localStorage.getItem("lang")==="en"?"en":"he"}catch(e){lang="he"}
 let MAX=addDay(TODAY,365),sel=TODAY,hinted=false;
+let nudge=0; // 0 waiting, 1 playing, 2 finished or the person already used the date controls
 const T=k=>TX[lang][k];
 const longDate=iso=>dt(iso).toLocaleDateString(T("loc"),{weekday:"long",day:"numeric",month:"long"});
 const name=g=>esc(g.t?.[lang]||g.t?.he||"");
@@ -231,7 +236,7 @@ function render(){
   $("app").innerHTML=`<div class="screen${hint?" first":""}" style="--sig:var(${sig});--ink2:var(${ink})">
     <div class="res"><div class="nav">
         <button class="hb" type="button" data-nav="-1" aria-label="${T("prev")}"${sel<=TODAY?" hidden":""}>${I.prev}</button>
-        <div class="when"><label class="datepill${hint?" hint":""}">${I.cal}<span>${rel}${dt(sel).toLocaleDateString(T("loc"),{weekday:"short",day:"numeric",month:"short"})}</span>${I.down}<input type="date" id="date" min="${TODAY}" max="${MAX}" value="${sel}" aria-label="${T("other")}"></label>${back}</div>
+        <div class="when"><label class="datepill${hint?" hint":""}${nudge===1?" nudge":""}">${I.cal}<span>${rel}${dt(sel).toLocaleDateString(T("loc"),{weekday:"short",day:"numeric",month:"short"})}</span>${I.down}<input type="date" id="date" min="${TODAY}" max="${MAX}" value="${sel}" aria-label="${T("other")}"></label>${back}</div>
         <button class="hb" type="button" data-nav="1" aria-label="${T("nxt")}"${sel>=MAX?" hidden":""}>${I.nxt}</button></div>
       <div class="badge">${icon}</div><div class="rt${assessment.state==="unknown"?" unknown":""}" role="status">${prefix?`<span class="th">${prefix}</span>`:""}<span>${title}</span></div><div class="win">${win}</div><div class="sm">${tiny}</div>
       <button class="lotsbtn" id="morelots" type="button"><span class="pb" aria-hidden="true">P</span>${T("lots")}${I.down}</button>
@@ -241,6 +246,12 @@ function render(){
   $("morelots").onclick=()=>$("lots").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
+const stopNudge=()=>{if(nudge===2)return;nudge=2;document.querySelector(".datepill")?.classList.remove("nudge")};
+setTimeout(()=>{if(nudge===0){nudge=1;document.querySelector(".datepill")?.classList.add("nudge")}},5000);
+$("app").addEventListener("animationend",e=>{if(e.animationName==="bigPulse")stopNudge()});
+$("app").addEventListener("pointerdown",e=>{if(e.target.closest(".datepill,[data-nav],[data-d]"))stopNudge()});
+$("app").addEventListener("keydown",e=>{if(e.target.closest?.(".datepill"))stopNudge()});
+$("app").addEventListener("focusin",e=>{if(e.target.closest?.(".datepill"))stopNudge()});
 $("app").onclick=e=>{
   // Desktop browsers only open the native date picker from its small icon, and
   // here the input is invisible, so clicking the pill did nothing. Open it explicitly.
