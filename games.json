@@ -1,15 +1,15 @@
 {
   "schema": 2,
-  "updated": "2026-12-05T18:57:07+00:00",
-  "last_attempt": "2026-12-05T18:57:07+00:00",
+  "updated": "2026-12-06T00:56:33+00:00",
+  "last_attempt": "2026-12-06T00:56:33+00:00",
   "timezone": "Asia/Jerusalem",
   "fresh_hours": 2,
   "coverage": {
-    "start": "2026-12-05",
-    "through": "2027-12-05",
+    "start": "2026-12-06",
+    "through": "2027-12-06",
     "complete": true,
     "basis": "published_schedules",
-    "detailed_through": "2026-12-19"
+    "detailed_through": "2026-12-20"
   },
   "sources": [
     {
@@ -18,8 +18,8 @@
       "url": "https://www.sportpalace.co.il/index.php?id=10&option=com_dpcalendar&task=ical.download",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-05T18:57:07+00:00",
-      "last_success": "2026-12-05T18:57:07+00:00",
+      "checked_at": "2026-12-06T00:56:33+00:00",
+      "last_success": "2026-12-06T00:56:33+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "stadium",
@@ -32,8 +32,8 @@
       "url": "https://www.sportpalace.co.il/index.php?id=11&option=com_dpcalendar&task=ical.download",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-05T18:57:07+00:00",
-      "last_success": "2026-12-05T18:57:07+00:00",
+      "checked_at": "2026-12-06T00:56:33+00:00",
+      "last_success": "2026-12-06T00:56:33+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "stadium",
@@ -46,7 +46,7 @@
       "url": "https://www.football.org.il/team-details/team-games/?team_id=1061",
       "required": false,
       "status": "error",
-      "checked_at": "2026-12-05T18:57:07+00:00",
+      "checked_at": "2026-12-06T00:56:33+00:00",
       "last_success": "2026-11-07T18:56:57+00:00",
       "last_success_status": null,
       "error": "HTTPError: HTTP Error 403: Forbidden",
@@ -60,7 +60,7 @@
       "url": "https://www.football.org.il/team-details/team-games/?team_id=2176",
       "required": false,
       "status": "error",
-      "checked_at": "2026-12-05T18:57:07+00:00",
+      "checked_at": "2026-12-06T00:56:33+00:00",
       "last_success": "2026-11-07T18:56:57+00:00",
       "last_success_status": null,
       "error": "HTTPError: HTTP Error 403: Forbidden",
@@ -74,8 +74,8 @@
       "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-05T18:57:07+00:00",
-      "last_success": "2026-12-05T18:57:07+00:00",
+      "checked_at": "2026-12-06T00:56:33+00:00",
+      "last_success": "2026-12-06T00:56:33+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "maccabi",
@@ -88,8 +88,8 @@
       "url": "https://sportlv.co.il/wp-json/tribe/events/v1/events",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-05T18:57:07+00:00",
-      "last_success": "2026-12-05T18:57:07+00:00",
+      "checked_at": "2026-12-06T00:56:33+00:00",
+      "last_success": "2026-12-06T00:56:33+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "city",
@@ -98,63 +98,6 @@
     }
   ],
   "games": [
-    {
-      "id": "13d59c21e0a1a2af",
-      "d": "2026-12-05",
-      "k": "15:00",
-      "s": "12:00",
-      "e": "17:30",
-      "start": "2026-12-05T12:00:00+02:00",
-      "end": "2026-12-05T17:30:00+02:00",
-      "c": true,
-      "conflict": false,
-      "venue_unconfirmed": false,
-      "t": {
-        "he": "מכבי ת\"א- עירוני טבריה",
-        "en": "Maccabi Tel Aviv vs Ironi Tiberias"
-      },
-      "sources": [
-        "city",
-        "stadium_sports"
-      ],
-      "references": [
-        "https://sportlv.co.il/event/%d7%9e%d7%9b%d7%91%d7%99-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%a2%d7%99%d7%a8%d7%95%d7%a0%d7%99-%d7%98%d7%91%d7%a8%d7%99%d7%94/",
-        "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/מכבי-ת-א-עירוני-טבריה-2"
-      ],
-      "kind": "sport",
-      "venue": "אצטדיון בלומפילד",
-      "evidence": [
-        {
-          "source": "stadium_sports",
-          "publisher": "stadium",
-          "observed_at": "2026-12-05T18:57:07+00:00",
-          "current": true,
-          "date": "2026-12-05",
-          "time": "15:00",
-          "venue": "אצטדיון בלומפילד",
-          "tentative": false,
-          "cancelled": false,
-          "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/מכבי-ת-א-עירוני-טבריה-2"
-        },
-        {
-          "source": "city",
-          "publisher": "city",
-          "observed_at": "2026-12-05T18:57:07+00:00",
-          "current": true,
-          "date": "2026-12-05",
-          "time": "15:00",
-          "venue": "אצטדיון בלומפילד",
-          "tentative": false,
-          "cancelled": false,
-          "url": "https://sportlv.co.il/event/%d7%9e%d7%9b%d7%91%d7%99-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%a2%d7%99%d7%a8%d7%95%d7%a0%d7%99-%d7%98%d7%91%d7%a8%d7%99%d7%94/"
-        }
-      ],
-      "ignored_cached_sources": [
-        "ifa_maccabi"
-      ],
-      "independent_publishers": 2,
-      "verification": "cross_checked"
-    },
     {
       "id": "3330f29570d1c9d4",
       "d": "2026-12-12",
@@ -186,7 +129,7 @@
         {
           "source": "stadium_sports",
           "publisher": "stadium",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2026-12-12",
           "time": "21:00",
@@ -198,7 +141,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2026-12-12",
           "time": "19:00",
@@ -210,7 +153,7 @@
         {
           "source": "city",
           "publisher": "city",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2026-12-12",
           "time": "19:00",
@@ -255,7 +198,7 @@
         {
           "source": "stadium_sports",
           "publisher": "stadium",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2026-12-19",
           "time": "15:00",
@@ -267,7 +210,7 @@
         {
           "source": "city",
           "publisher": "city",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2026-12-19",
           "time": "15:00",
@@ -312,7 +255,7 @@
         {
           "source": "stadium_sports",
           "publisher": "stadium",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2026-12-26",
           "time": "20:00",
@@ -324,7 +267,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2026-12-26",
           "time": "20:00",
@@ -369,7 +312,7 @@
         {
           "source": "stadium_sports",
           "publisher": "stadium",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2026-12-30",
           "time": "20:30",
@@ -381,7 +324,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2026-12-30",
           "time": "20:30",
@@ -393,7 +336,7 @@
         {
           "source": "city",
           "publisher": "city",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2026-12-30",
           "time": "20:30",
@@ -438,7 +381,7 @@
         {
           "source": "stadium_sports",
           "publisher": "stadium",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2027-01-04",
           "time": "20:30",
@@ -450,7 +393,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2027-01-04",
           "time": "20:30",
@@ -494,7 +437,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2027-01-09",
           "time": "",
@@ -578,7 +521,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2027-01-23",
           "time": "",
@@ -662,7 +605,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2027-02-06",
           "time": "",
@@ -787,7 +730,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-05T18:57:07+00:00",
+          "observed_at": "2026-12-06T00:56:33+00:00",
           "current": true,
           "date": "2027-02-27",
           "time": "",
