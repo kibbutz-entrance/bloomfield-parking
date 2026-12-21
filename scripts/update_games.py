@@ -322,6 +322,25 @@ def fetch(url):
             time.sleep(1)
 
 
+EMPTIED_MIN_PREVIOUS = 3
+
+
+def upcoming_bloomfield(records, today):
+    return sum(1 for r in records if is_bloomfield(r.get('venue', '')) and r.get('d', '') >= today.isoformat())
+
+
+def check_not_emptied(source, previous, parsed, now):
+    """A calendar that suddenly lists nothing is more likely broken than empty.
+
+    Treat it as a failed fetch, so the last good copy is kept and the source is
+    reported, instead of publishing an empty calendar that reads as all clear.
+    Counting only upcoming events lets the guard release once the old ones pass."""
+    today = now.astimezone(TZ).date()
+    before = upcoming_bloomfield(previous.get('records', []), today)
+    if before >= EMPTIED_MIN_PREVIOUS and upcoming_bloomfield(parsed, today) == 0:
+        raise ValueError(f'Feed suddenly lists no upcoming Bloomfield events (previously {before})')
+
+
 def collect_source(source, previous, now, fixture_dir=None):
     checked = stamp(now)
     try:
@@ -334,6 +353,7 @@ def collect_source(source, previous, now, fixture_dir=None):
         unresolved = parsed.get('unresolved_items', 0) if isinstance(parsed, dict) else 0
         if isinstance(parsed, dict):
             parsed = parsed['records']
+        check_not_emptied(source, previous, parsed, now)
         return dict(status='partial' if unresolved else 'ok', checked_at=checked, last_success=checked,
                     last_success_status='partial' if unresolved else 'ok', unresolved_items=unresolved, records=[{**r, 'source': source['id']} for r in parsed])
     except Exception as error:

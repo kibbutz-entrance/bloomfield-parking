@@ -79,3 +79,9 @@ Added a blue P parking icon (parking-logo.png), favicon/Apple touch icon and sta
 - Removed: nearby venue/roadworks notices (data file, loader, UI, tests), every add-to-calendar control (day button, row icons, ICS export), the per-source panel (now one "updated" line), and the small-print reasons (cross-checked, partial, provisional, delayed).
 - Three states only: clear (green), busy (red), unknown (gray). Any listed event is busy, including conflicting sources (backend already widens the window across published times) and untimed fixtures ("time not final"). Unknown remains for insufficient coverage or beyond the horizon.
 - Desktop date pill now calls input.showPicker() on click.
+
+## Data safeguards review — 2026-12-21
+
+- Audit: GitHub runs the :13/:43 cron only 2–5 times a day in practice; IFA still 403 since Nov 7, with no alert; a required feed that suddenly listed zero events would have counted as a complete empty calendar (possible false green).
+- Empty-feed guard: a feed that previously listed at least 3 upcoming Bloomfield events and now lists none is treated as a failed fetch (last good copy kept, source reported). Counting only upcoming events lets the guard release once old events pass.
+- Alerts: the `alert` job keeps one issue, "Parking data: a schedule source is failing", open while any source is not ok, comments when the failing set changes, and closes it when all load. It runs after build and never blocks deployment.

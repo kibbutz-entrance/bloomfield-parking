@@ -34,6 +34,24 @@ class SourceTests(unittest.TestCase):
         self.assertIsNone(result['last_success_status'])
         self.assertIsNone(result['last_success'])
 
+    def test_suddenly_empty_calendar_keeps_last_good_copy(self):
+        previous = dict(status='ok', last_success='2026-11-01T12:00:00+00:00', last_success_status='ok',
+                        records=[record(d=f'2026-11-{day:02d}') for day in (6, 9, 12)])
+        empty = 'BEGIN:VCALENDAR\nEND:VCALENDAR'
+        with patch.object(u, 'fetch', return_value=empty):
+            result = u.collect_source(u.SOURCES[0], previous, NOW)
+        self.assertEqual(result['status'], 'error')
+        self.assertIn('no upcoming Bloomfield events', result['error'])
+        self.assertEqual(len(result['records']), 3)
+        self.assertEqual(result['last_success'], '2026-11-01T12:00:00+00:00')
+
+    def test_calendar_may_empty_once_its_events_have_passed(self):
+        previous = dict(status='ok', last_success='2026-10-01T12:00:00+00:00',
+                        records=[record(d=f'2026-10-{day:02d}') for day in (6, 9, 12)])
+        with patch.object(u, 'fetch', return_value='BEGIN:VCALENDAR\nEND:VCALENDAR'):
+            result = u.collect_source(u.SOURCES[0], previous, NOW)
+        self.assertEqual(result['status'], 'ok')
+
     def test_calendar_venue_and_utc_conversion(self):
         text = 'BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:1\nDTSTART:20261106T120000Z\nSUMMARY:מכבי ת"א-\n מכבי פ"ת\nX-LOCATION-DISPLAYNAME:אצטדיון בלומפילד\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART:20261106T120000Z\nSUMMARY:משחק בבלומפילד\nLOCATION:סמי עופר\nEND:VEVENT\nEND:VCALENDAR'
         items = u.parse_ics(text)
