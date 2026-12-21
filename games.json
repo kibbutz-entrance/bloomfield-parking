@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "updated": "2026-12-21T13:53:00+00:00",
-  "last_attempt": "2026-12-21T13:53:00+00:00",
+  "updated": "2026-12-21T13:54:04+00:00",
+  "last_attempt": "2026-12-21T13:54:04+00:00",
   "timezone": "Asia/Jerusalem",
   "fresh_hours": 2,
   "coverage": {
@@ -41,32 +41,18 @@
       "events_count": 6
     },
     {
-      "id": "ifa_maccabi",
-      "label": "ההתאחדות · מכבי ת״א",
-      "url": "https://www.football.org.il/team-details/team-games/?team_id=1061",
+      "id": "hapoel",
+      "label": "הפועל ת״א · האתר הרשמי",
+      "url": "https://www.htafc.co.il/",
       "required": false,
-      "status": "error",
-      "checked_at": "2026-12-21T13:53:00+00:00",
-      "last_success": "2026-11-07T18:56:57+00:00",
-      "last_success_status": null,
-      "error": "HTTPError: HTTP Error 403: Forbidden",
-      "publisher": "ifa",
+      "status": "ok",
+      "checked_at": "2026-12-21T13:54:04+00:00",
+      "last_success": "2026-12-21T13:54:04+00:00",
+      "last_success_status": "ok",
+      "unresolved_items": 0,
+      "publisher": "hapoel",
       "scope": "stadium",
-      "events_count": 10
-    },
-    {
-      "id": "ifa_hapoel",
-      "label": "ההתאחדות · הפועל ת״א",
-      "url": "https://www.football.org.il/team-details/team-games/?team_id=2176",
-      "required": false,
-      "status": "error",
-      "checked_at": "2026-12-21T13:53:00+00:00",
-      "last_success": "2026-11-07T18:56:57+00:00",
-      "last_success_status": null,
-      "error": "HTTPError: HTTP Error 403: Forbidden",
-      "publisher": "ifa",
-      "scope": "stadium",
-      "events_count": 9
+      "events_count": 7
     },
     {
       "id": "maccabi",
@@ -115,11 +101,13 @@
       },
       "sources": [
         "city",
+        "hapoel",
         "maccabi",
         "stadium_sports"
       ],
       "references": [
         "https://sportlv.co.il/event/%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%9e%d7%9b%d7%91%d7%99-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%92%d7%91%d7%99%d7%a2-%d7%94%d7%9e%d7%93/",
+        "https://www.htafc.co.il/",
         "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/",
         "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/גביע-המדינה-סיבוב-ח-מכבי-ת-א-הפועל-ת-א"
       ],
@@ -137,6 +125,18 @@
           "tentative": false,
           "cancelled": false,
           "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/גביע-המדינה-סיבוב-ח-מכבי-ת-א-הפועל-ת-א"
+        },
+        {
+          "source": "hapoel",
+          "publisher": "hapoel",
+          "observed_at": "2026-12-21T13:54:04+00:00",
+          "current": true,
+          "date": "2026-12-27",
+          "time": "20:00",
+          "venue": "אצטדיון בלומפילד",
+          "tentative": false,
+          "cancelled": false,
+          "url": "https://www.htafc.co.il/"
         },
         {
           "source": "maccabi",
@@ -164,7 +164,7 @@
         }
       ],
       "ignored_cached_sources": [],
-      "independent_publishers": 3,
+      "independent_publishers": 4,
       "verification": "cross_checked"
     },
     {
@@ -232,9 +232,7 @@
           "url": "https://sportlv.co.il/event/%d7%9e%d7%9b%d7%91%d7%99-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%91%d7%90%d7%a8-%d7%a9%d7%91%d7%a2/"
         }
       ],
-      "ignored_cached_sources": [
-        "ifa_maccabi"
-      ],
+      "ignored_cached_sources": [],
       "independent_publishers": 3,
       "verification": "cross_checked"
     },
@@ -255,11 +253,13 @@
       },
       "sources": [
         "city",
+        "hapoel",
         "maccabi",
         "stadium_sports"
       ],
       "references": [
         "https://sportlv.co.il/event/%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%9e%d7%9b%d7%91%d7%99-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91/",
+        "https://www.htafc.co.il/",
         "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/",
         "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/הפועל-ת-א-מכבי-ת-א-3"
       ],
@@ -277,6 +277,18 @@
           "tentative": false,
           "cancelled": false,
           "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/הפועל-ת-א-מכבי-ת-א-3"
+        },
+        {
+          "source": "hapoel",
+          "publisher": "hapoel",
+          "observed_at": "2026-12-21T13:54:04+00:00",
+          "current": true,
+          "date": "2027-01-04",
+          "time": "20:30",
+          "venue": "אצטדיון בלומפילד",
+          "tentative": false,
+          "cancelled": false,
+          "url": "https://www.htafc.co.il/"
         },
         {
           "source": "maccabi",
@@ -303,11 +315,8 @@
           "url": "https://sportlv.co.il/event/%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%9e%d7%9b%d7%91%d7%99-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91/"
         }
       ],
-      "ignored_cached_sources": [
-        "ifa_hapoel",
-        "ifa_maccabi"
-      ],
-      "independent_publishers": 3,
+      "ignored_cached_sources": [],
+      "independent_publishers": 4,
       "verification": "cross_checked"
     },
     {
@@ -347,9 +356,7 @@
           "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/"
         }
       ],
-      "ignored_cached_sources": [
-        "ifa_maccabi"
-      ],
+      "ignored_cached_sources": [],
       "independent_publishers": 0,
       "verification": "planned"
     },
@@ -363,36 +370,36 @@
       "end": null,
       "c": false,
       "conflict": false,
-      "venue_unconfirmed": true,
+      "venue_unconfirmed": false,
       "t": {
-        "he": "הפועל ת\"א - הפועל ק\"ש",
+        "he": "הפועל תל אביב – עירוני קרית שמונה",
         "en": "Hapoel Tel Aviv vs Ironi Kiryat Shmona"
       },
       "sources": [
-        "ifa_hapoel"
+        "hapoel"
       ],
       "references": [
-        "https://www.football.org.il/leagues/games/game/?game_id=-1"
+        "https://www.htafc.co.il/"
       ],
       "kind": "sport",
-      "venue": "",
+      "venue": "אצטדיון בלומפילד",
       "evidence": [
         {
-          "source": "ifa_hapoel",
-          "publisher": "ifa",
-          "observed_at": "2026-11-07T18:56:57+00:00",
-          "current": false,
+          "source": "hapoel",
+          "publisher": "hapoel",
+          "observed_at": "2026-12-21T13:54:04+00:00",
+          "current": true,
           "date": "2027-01-16",
           "time": "",
-          "venue": "",
+          "venue": "אצטדיון בלומפילד",
           "tentative": true,
           "cancelled": false,
-          "url": "https://www.football.org.il/leagues/games/game/?game_id=-1"
+          "url": "https://www.htafc.co.il/"
         }
       ],
       "ignored_cached_sources": [],
       "independent_publishers": 0,
-      "verification": "cached"
+      "verification": "planned"
     },
     {
       "id": "b350f5dd9d7e63f6",
@@ -431,9 +438,7 @@
           "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/"
         }
       ],
-      "ignored_cached_sources": [
-        "ifa_maccabi"
-      ],
+      "ignored_cached_sources": [],
       "independent_publishers": 0,
       "verification": "planned"
     },
@@ -447,36 +452,36 @@
       "end": null,
       "c": false,
       "conflict": false,
-      "venue_unconfirmed": true,
+      "venue_unconfirmed": false,
       "t": {
-        "he": "הפועל ת\"א - הפועל י-ם",
+        "he": "הפועל תל אביב – הפועל ירושלים",
         "en": "Hapoel Tel Aviv vs Hapoel Jerusalem"
       },
       "sources": [
-        "ifa_hapoel"
+        "hapoel"
       ],
       "references": [
-        "https://www.football.org.il/leagues/games/game/?game_id=-1"
+        "https://www.htafc.co.il/"
       ],
       "kind": "sport",
-      "venue": "",
+      "venue": "אצטדיון בלומפילד",
       "evidence": [
         {
-          "source": "ifa_hapoel",
-          "publisher": "ifa",
-          "observed_at": "2026-11-07T18:56:57+00:00",
-          "current": false,
+          "source": "hapoel",
+          "publisher": "hapoel",
+          "observed_at": "2026-12-21T13:54:04+00:00",
+          "current": true,
           "date": "2027-01-30",
           "time": "",
-          "venue": "",
+          "venue": "אצטדיון בלומפילד",
           "tentative": true,
           "cancelled": false,
-          "url": "https://www.football.org.il/leagues/games/game/?game_id=-1"
+          "url": "https://www.htafc.co.il/"
         }
       ],
       "ignored_cached_sources": [],
       "independent_publishers": 0,
-      "verification": "cached"
+      "verification": "planned"
     },
     {
       "id": "0d32253fadc1fa17",
@@ -515,9 +520,7 @@
           "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/"
         }
       ],
-      "ignored_cached_sources": [
-        "ifa_maccabi"
-      ],
+      "ignored_cached_sources": [],
       "independent_publishers": 0,
       "verification": "planned"
     },
@@ -531,36 +534,36 @@
       "end": null,
       "c": false,
       "conflict": false,
-      "venue_unconfirmed": true,
+      "venue_unconfirmed": false,
       "t": {
-        "he": "הפועל ת\"א - הפועל ב\"ש",
+        "he": "הפועל תל אביב – הפועל באר שבע",
         "en": "Hapoel Tel Aviv vs Hapoel Be'er Sheva"
       },
       "sources": [
-        "ifa_hapoel"
+        "hapoel"
       ],
       "references": [
-        "https://www.football.org.il/leagues/games/game/?game_id=-1"
+        "https://www.htafc.co.il/"
       ],
       "kind": "sport",
-      "venue": "",
+      "venue": "אצטדיון בלומפילד",
       "evidence": [
         {
-          "source": "ifa_hapoel",
-          "publisher": "ifa",
-          "observed_at": "2026-11-07T18:56:57+00:00",
-          "current": false,
+          "source": "hapoel",
+          "publisher": "hapoel",
+          "observed_at": "2026-12-21T13:54:04+00:00",
+          "current": true,
           "date": "2027-02-13",
           "time": "",
-          "venue": "",
+          "venue": "אצטדיון בלומפילד",
           "tentative": true,
           "cancelled": false,
-          "url": "https://www.football.org.il/leagues/games/game/?game_id=-1"
+          "url": "https://www.htafc.co.il/"
         }
       ],
       "ignored_cached_sources": [],
       "independent_publishers": 0,
-      "verification": "cached"
+      "verification": "planned"
     },
     {
       "id": "0e107f004813777d",
@@ -572,36 +575,36 @@
       "end": null,
       "c": false,
       "conflict": false,
-      "venue_unconfirmed": true,
+      "venue_unconfirmed": false,
       "t": {
-        "he": "הפועל ת\"א - מכבי פ\"ת",
+        "he": "הפועל תל אביב – מכבי פ\"ת",
         "en": "Hapoel Tel Aviv vs Maccabi Petah Tikva"
       },
       "sources": [
-        "ifa_hapoel"
+        "hapoel"
       ],
       "references": [
-        "https://www.football.org.il/leagues/games/game/?game_id=-1"
+        "https://www.htafc.co.il/"
       ],
       "kind": "sport",
-      "venue": "",
+      "venue": "אצטדיון בלומפילד",
       "evidence": [
         {
-          "source": "ifa_hapoel",
-          "publisher": "ifa",
-          "observed_at": "2026-11-07T18:56:57+00:00",
-          "current": false,
+          "source": "hapoel",
+          "publisher": "hapoel",
+          "observed_at": "2026-12-21T13:54:04+00:00",
+          "current": true,
           "date": "2027-02-20",
           "time": "",
-          "venue": "",
+          "venue": "אצטדיון בלומפילד",
           "tentative": true,
           "cancelled": false,
-          "url": "https://www.football.org.il/leagues/games/game/?game_id=-1"
+          "url": "https://www.htafc.co.il/"
         }
       ],
       "ignored_cached_sources": [],
       "independent_publishers": 0,
-      "verification": "cached"
+      "verification": "planned"
     },
     {
       "id": "9b4f84124091361e",
@@ -640,9 +643,7 @@
           "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/"
         }
       ],
-      "ignored_cached_sources": [
-        "ifa_maccabi"
-      ],
+      "ignored_cached_sources": [],
       "independent_publishers": 0,
       "verification": "planned"
     },
@@ -656,36 +657,36 @@
       "end": null,
       "c": false,
       "conflict": false,
-      "venue_unconfirmed": true,
+      "venue_unconfirmed": false,
       "t": {
-        "he": "הפועל ת\"א - בני סכנין",
+        "he": "הפועל תל אביב – בני סכנין",
         "en": "Hapoel Tel Aviv vs Bnei Sakhnin"
       },
       "sources": [
-        "ifa_hapoel"
+        "hapoel"
       ],
       "references": [
-        "https://www.football.org.il/leagues/games/game/?game_id=-1"
+        "https://www.htafc.co.il/"
       ],
       "kind": "sport",
-      "venue": "",
+      "venue": "אצטדיון בלומפילד",
       "evidence": [
         {
-          "source": "ifa_hapoel",
-          "publisher": "ifa",
-          "observed_at": "2026-11-07T18:56:57+00:00",
-          "current": false,
+          "source": "hapoel",
+          "publisher": "hapoel",
+          "observed_at": "2026-12-21T13:54:04+00:00",
+          "current": true,
           "date": "2027-03-06",
           "time": "",
-          "venue": "",
+          "venue": "אצטדיון בלומפילד",
           "tentative": true,
           "cancelled": false,
-          "url": "https://www.football.org.il/leagues/games/game/?game_id=-1"
+          "url": "https://www.htafc.co.il/"
         }
       ],
       "ignored_cached_sources": [],
       "independent_publishers": 0,
-      "verification": "cached"
+      "verification": "planned"
     }
   ],
   "parking_window": {

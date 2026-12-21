@@ -34,6 +34,47 @@ class SourceTests(unittest.TestCase):
         self.assertIsNone(result['last_success_status'])
         self.assertIsNone(result['last_success'])
 
+    def test_suddenly_empty_calendar_keeps_last_good_copy(self):
+        previous = dict(status='ok', last_success='2026-11-01T12:00:00+00:00', last_success_status='ok',
+                        records=[record(d=f'2026-11-{day:02d}') for day in (6, 9, 12)])
+        empty = 'BEGIN:VCALENDAR\nEND:VCALENDAR'
+        with patch.object(u, 'fetch', return_value=empty):
+            result = u.collect_source(u.SOURCES[0], previous, NOW)
+        self.assertEqual(result['status'], 'error')
+        self.assertIn('no upcoming Bloomfield events', result['error'])
+        self.assertEqual(len(result['records']), 3)
+        self.assertEqual(result['last_success'], '2026-11-01T12:00:00+00:00')
+
+    def test_calendar_may_empty_once_its_events_have_passed(self):
+        previous = dict(status='ok', last_success='2026-10-01T12:00:00+00:00',
+                        records=[record(d=f'2026-10-{day:02d}') for day in (6, 9, 12)])
+        with patch.object(u, 'fetch', return_value='BEGIN:VCALENDAR\nEND:VCALENDAR'):
+            result = u.collect_source(u.SOURCES[0], previous, NOW)
+        self.assertEqual(result['status'], 'ok')
+
+    def test_hapoel_site_reads_unplayed_fixtures_with_year_rollover(self):
+        def card(day, time, venue, home, away, score=('', '')):
+            return (f'<div class="matches-list__match-item row"><div class="matches-list__match-item__place col">'
+                    f'<span>{day}</span><span>{time}</span><span>{venue}</span></div>'
+                    f'<div class="matches-list__match-item__teams"><div class="matches-list__match-item__team">'
+                    f'<div class="matches-list__match-item__name">{home}</div></div>'
+                    f'<div class="matches-list__match-item__score"><span>{score[0]}</span><span>-</span><span>{score[1]}</span></div>'
+                    f'<div class="matches-list__match-item__team"><div class="matches-list__match-item__team-name">{away}</div></div></div></div>')
+        page = ''.join([card('27.12', '20:00', 'אצטדיון בלומפילד', 'הפועל תל-אביב', 'מכבי תל-אביב'),
+                        card('27.12', '20:00', 'אצטדיון בלומפילד', 'הפועל תל-אביב', 'מכבי תל-אביב'),
+                        card('16.01', '00:00', 'אצטדיון בלומפילד', 'הפועל תל-אביב', 'עירוני קרית שמונה'),
+                        card('19.12', '15:00', 'אצטדיון בלומפילד', 'הפועל תל-אביב', 'מכבי חיפה', ('2', '1')),
+                        card('08.07', '12:00', 'אצטדיון בלומפילד', 'הפועל תל-אביב', 'בני סכנין')])
+        items = u.parse_hapoel(page, date(2026, 12, 21))
+        self.assertEqual([(x['d'], x['k'], x['tentative']) for x in items],
+                         [('2026-12-27', '20:00', False), ('2027-01-16', '', True)])
+        self.assertEqual(u.identity(items[0]['title']), 'hapoel_ta|maccabi_ta')
+        self.assertEqual(u.identity(items[1]['title']), 'hapoel_ta|kiryat_shmona')
+
+    def test_hapoel_site_without_fixture_cards_is_an_error(self):
+        with self.assertRaises(ValueError):
+            u.parse_hapoel('<html><body>maintenance</body></html>', date(2026, 12, 21))
+
     def test_calendar_venue_and_utc_conversion(self):
         text = 'BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:1\nDTSTART:20261106T120000Z\nSUMMARY:מכבי ת"א-\n מכבי פ"ת\nX-LOCATION-DISPLAYNAME:אצטדיון בלומפילד\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART:20261106T120000Z\nSUMMARY:משחק בבלומפילד\nLOCATION:סמי עופר\nEND:VEVENT\nEND:VCALENDAR'
         items = u.parse_ics(text)

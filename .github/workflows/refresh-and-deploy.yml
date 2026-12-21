@@ -123,3 +123,29 @@ jobs:
           name: source-snapshot
       - name: Check deployed schedule and sharing assets on public CDN
         run: python scripts/verify_live.py
+  alert:
+    name: Email the owner when anything is not working
+    needs: [build, deploy, persist, verify]
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      # The checkout holds the previous snapshot; this run's goes to snapshot/.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: source-snapshot
+          path: snapshot
+      - name: Open, update or close the alert issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NEEDS: ${{ toJSON(needs) }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/source_alert.py
