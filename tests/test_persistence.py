@@ -79,7 +79,7 @@ class PersistenceTests(unittest.TestCase):
         with patch.object(p,'git',side_effect=offline):
             with self.assertRaises(RuntimeError):
                 p.persist(delay=lambda _:None)
-        self.assertEqual(len(pushes),3)
+        self.assertEqual(len(pushes),len(p.RETRY_DELAYS)+1)
         self.assertEqual(self.remote(),self.base)
 
     def test_competing_revision_is_never_overwritten(self):
