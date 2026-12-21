@@ -20,8 +20,9 @@ MTA_URL = 'https://www.maccabi-tlv.co.il/' + urllib.parse.quote('משחקים-ו
 SOURCES = [
     dict(id='stadium_sports', label='היכלי הספורט · ספורט', url='https://www.sportpalace.co.il/index.php?id=10&option=com_dpcalendar&task=ical.download', parser='ics', required=True),
     dict(id='stadium_culture', label='היכלי הספורט · תרבות', url='https://www.sportpalace.co.il/index.php?id=11&option=com_dpcalendar&task=ical.download', parser='ics', required=True),
-    dict(id='ifa_maccabi', label='ההתאחדות · מכבי ת״א', url='https://www.football.org.il/team-details/team-games/?team_id=1061', parser='ifa', required=False),
-    dict(id='ifa_hapoel', label='ההתאחדות · הפועל ת״א', url='https://www.football.org.il/team-details/team-games/?team_id=2176', parser='ifa', required=False),
+    # Hapoel's own site replaced the football association (IFA) pages, which
+    # have answered 403 to automated requests since 2026-11-07.
+    dict(id='hapoel', label='הפועל ת״א · האתר הרשמי', url='https://www.htafc.co.il/', parser='hapoel', required=False),
     dict(id='maccabi', label='מכבי ת״א · האתר הרשמי', url=MTA_URL, parser='mta', required=True),
     dict(id='city', label='רשות הספורט · תל אביב־יפו', url='https://sportlv.co.il/wp-json/tribe/events/v1/events', parser='city', required=True),
 ]
@@ -29,7 +30,7 @@ SOURCES = [
 
 # Feeds from the same organization are never counted as independent evidence.
 PUBLISHERS = dict(stadium_sports='stadium', stadium_culture='stadium',
-                  ifa_maccabi='ifa', ifa_hapoel='ifa', maccabi='maccabi', city='city')
+                  ifa_maccabi='ifa', ifa_hapoel='ifa', hapoel='hapoel', maccabi='maccabi', city='city')
 
 
 class Node:
@@ -149,6 +150,49 @@ def parse_ifa(text):
     return records
 
 
+HAPOEL_HORIZON_DAYS = 180  # the league publishes about half a season ahead
+
+
+def parse_hapoel(text, today):
+    """Read the fixture list on Hapoel's home page.
+
+    Cards show day.month without a year, and 00:00 while the kickoff is not
+    set. Only unplayed fixtures (no score) are read; each takes the next
+    occurrence of its day, and anything implausibly far ahead is dropped."""
+    records, seen = [], set()
+    cards = Tree(text).root.find('matches-list__match-item')
+    if not cards:
+        raise ValueError('No Hapoel fixture cards found; source format may have changed')
+    for card in cards:
+        places = card.find('matches-list__match-item__place')
+        if not places:
+            continue
+        spans = [c.text() for c in places[0].children if isinstance(c, Node)]
+        if not spans or not re.fullmatch(r'\d{2}\.\d{2}', spans[0]):
+            raise ValueError('A Hapoel fixture has an unrecognized date')
+        names = card.find('matches-list__match-item__name') + card.find('matches-list__match-item__team-name')
+        if len(names) != 2:
+            raise ValueError('A Hapoel fixture is missing its teams')
+        scores = card.find('matches-list__match-item__score')
+        if scores and re.search(r'\d', scores[0].text()):
+            continue
+        day_n, month = map(int, spans[0].split('.'))
+        when = date(today.year, month, day_n)
+        if when < today - timedelta(days=1):
+            when = date(today.year + 1, month, day_n)
+        if (when - today).days > HAPOEL_HORIZON_DAYS:
+            continue
+        kick = spans[1] if len(spans) > 1 and re.fullmatch(r'\d{2}:\d{2}', spans[1]) and spans[1] != '00:00' else ''
+        venue = spans[2] if len(spans) > 2 else ''
+        title = ' – '.join(n.text().replace('-', ' ') for n in names)
+        if (when, title) in seen:
+            continue
+        seen.add((when, title))
+        records.append(dict(native_id='', d=when.isoformat(), k=kick, title=title, venue=venue,
+                            url='https://www.htafc.co.il/', tentative=not kick, cancelled=False))
+    return records
+
+
 MONTHS = dict(zip('ינו פבר מרץ אפר מאי יונ יול אוג ספט אוק נוב דצמ'.split(), range(1, 13)))
 
 
@@ -219,7 +263,7 @@ ALIASES = {
     'maccabi_pt': ('מכבי פתח תקווה', 'מכבי פתח תקוה', 'מכבי פת'), 'hapoel_pt': ('הפועל פתח תקווה', 'הפועל פתח תקוה', 'הפועל פת'),
     'maccabi_haifa': ('מכבי חיפה',), 'hapoel_haifa': ('הפועל חיפה',), 'netanya': ('מכבי נתניה',),
     'tiberias': ('עירוני טבריה', 'עירוני דורות טבריה'), 'jerusalem': ('הפועל ירושלים', 'הפועל ים'),
-    'beersheva': ('הפועל באר שבע', 'הפועל בש'), 'kiryat_shmona': ('עירוני קריית שמונה', 'הפועל קש', 'עירוני קש'),
+    'beersheva': ('הפועל באר שבע', 'הפועל בש'), 'kiryat_shmona': ('עירוני קריית שמונה', 'עירוני קרית שמונה', 'הפועל קש', 'עירוני קש'),
     'beitar': ('ביתר ירושלים', 'ביתר ים'), 'ramat_gan': ('הפועל רמת גן', 'הפועל רג'), 'sakhnin': ('בני סכנין',),
 }
 EN = dict(zip(ALIASES, ['Maccabi Tel Aviv', 'Hapoel Tel Aviv', 'Maccabi Petah Tikva', 'Hapoel Petah Tikva', 'Maccabi Haifa', 'Hapoel Haifa', 'Maccabi Netanya', 'Ironi Tiberias', 'Hapoel Jerusalem', "Hapoel Be'er Sheva", 'Ironi Kiryat Shmona', 'Beitar Jerusalem', 'Hapoel Ramat Gan', 'Bnei Sakhnin']))
@@ -349,7 +393,9 @@ def collect_source(source, previous, now, fixture_dir=None):
             parsed = fetch_city(source, now)
         else:
             text = (fixture_dir / (source['id'] + suffix)).read_text() if fixture_dir else fetch(source['url'])
-            parsed = dict(ics=parse_ics, ifa=parse_ifa, mta=parse_mta, city=parse_city)[source['parser']](text)
+            parsers = dict(ics=parse_ics, ifa=parse_ifa, mta=parse_mta, city=parse_city,
+                           hapoel=lambda t: parse_hapoel(t, now.astimezone(TZ).date()))
+            parsed = parsers[source['parser']](text)
         unresolved = parsed.get('unresolved_items', 0) if isinstance(parsed, dict) else 0
         if isinstance(parsed, dict):
             parsed = parsed['records']

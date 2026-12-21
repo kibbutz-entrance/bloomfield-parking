@@ -28,7 +28,7 @@
   function coverageHealth(data,day,now=Date.now()){
     if(!data||day<data.coverage.start||day>data.coverage.through)return {usable:false,publishers:0,partial:true};
     const groups=new Set(data.sources.filter(s=>sourceComplete(s)&&sourceUsable(data,s.id,now)).map(s=>s.publisher||({stadium_sports:'stadium',stadium_culture:'stadium',ifa_maccabi:'ifa',ifa_hapoel:'ifa'}[s.id]||s.id)));
-    const stadiumGroups=[...groups].filter(p=>['stadium','city','maccabi','ifa'].includes(p));
+    const stadiumGroups=[...groups].filter(p=>['stadium','city','maccabi','hapoel','ifa'].includes(p));
     // Two independent publishers, including an operator or city-wide calendar.
     // A duplicate feed or a nightclub alone cannot establish stadium coverage.
     return {usable:stadiumGroups.length>=2&&(groups.has('stadium')||groups.has('city')),publishers:groups.size,

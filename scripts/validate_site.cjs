@@ -14,7 +14,7 @@ function validateSite(dir, cacheFile, now=Date.now()) {
   }
   const data=validate(JSON.parse(read('games.json')));
   const cache=JSON.parse(fs.readFileSync(cacheFile));
-  const ids=['stadium_sports','stadium_culture','ifa_maccabi','ifa_hapoel','maccabi','city'];
+  const ids=['stadium_sports','stadium_culture','hapoel','maccabi','city'];
   const timestamp = value => Number.isFinite(Date.parse(value)) && Date.parse(value)<=now+300000;
   assert(timestamp(data.last_attempt) && now-Date.parse(data.last_attempt)<30*60000, 'Snapshot must come from this build');
   assert(data.updated===null || timestamp(data.updated), 'Invalid data timestamp');

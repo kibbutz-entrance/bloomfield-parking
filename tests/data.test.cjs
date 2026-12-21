@@ -2,12 +2,12 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const P=require('../data.js');
 const now=Date.parse('2026-11-02T12:00:00Z');
-function data(games=[]){return {schema:2,games,coverage:{start:'2026-11-02',through:'2027-11-02',detailed_through:'2026-11-16',complete:true},sources:['stadium_sports','stadium_culture','ifa_maccabi','ifa_hapoel','maccabi','city'].map(id=>({id,status:'ok',last_success:'2026-11-02T11:55:00Z'}))}}
-function game(overrides={}){return {id:'fixture-1',d:'2026-11-06',k:'23:30',start:'2026-11-06T20:30:00+02:00',end:'2026-11-07T02:00:00+02:00',t:{he:'משחק'},c:true,sources:['ifa_maccabi'],...overrides}}
+function data(games=[]){return {schema:2,games,coverage:{start:'2026-11-02',through:'2027-11-02',detailed_through:'2026-11-16',complete:true},sources:['stadium_sports','stadium_culture','hapoel','maccabi','city'].map(id=>({id,status:'ok',last_success:'2026-11-02T11:55:00Z'}))}}
+function game(overrides={}){return {id:'fixture-1',d:'2026-11-06',k:'23:30',start:'2026-11-06T20:30:00+02:00',end:'2026-11-07T02:00:00+02:00',t:{he:'משחק'},c:true,sources:['maccabi'],...overrides}}
 test('never show an all-clear while loading or after complete failure',()=>assert.equal(P.assess(null,'2026-11-02',now).state,'unknown'));
 test('fresh official coverage permits a probable clear day',()=>assert.equal(P.assess(data(),'2026-11-03',now).state,'clear'));
 test('one failed city feed still permits a qualified estimate from independent schedules',()=>{let d=data();d.sources.find(s=>s.id==='city').status='error';assert.equal(P.assess(d,'2026-11-03',now).state,'clear')});
-test('optional IFA failure is visible without disabling verified core coverage',()=>{let d=data();d.sources.find(s=>s.id==='ifa_hapoel').status='error';assert.equal(P.assess(d,'2026-11-03',now).state,'clear')});
+test('optional Hapoel feed failure does not disable verified core coverage',()=>{let d=data();d.sources.find(s=>s.id==='hapoel').status='error';assert.equal(P.assess(d,'2026-11-03',now).state,'clear')});
 test('published schedules remain useful after a day without refresh',()=>{assert.equal(P.assess(data(),'2026-11-03',now+25*3600000).state,'clear')});
 test('one missing operator feed does not blank all no-event days',()=>{let d=data();d.sources[0].status='error';assert.equal(P.assess(d,'2026-11-03',now).state,'clear')});
 test('distant dates get an estimate from published schedules',()=>assert.equal(P.assess(data(),'2027-02-01',now).state,'clear'));
@@ -23,7 +23,7 @@ test('invalid or legacy JSON cannot become authoritative data',()=>{assert.throw
 test('Israeli day is independent of the browser time zone',()=>assert.equal(P.dateAt('2026-11-02T23:15:00Z'),'2026-11-03'));
 
 test('two feeds from the same publisher are not independent coverage',()=>{let d=data();d.sources.forEach(s=>{if(!s.id.startsWith('stadium'))s.status='error'});assert.equal(P.assess(d,'2026-11-03',now).state,'unknown')});
-test('two team feeds without an operator or city calendar do not establish coverage',()=>{let d=data();d.sources.forEach(s=>{if(!s.id.startsWith('ifa')&&s.id!=='maccabi')s.status='error'});assert.equal(P.assess(d,'2026-11-03',now).state,'unknown')});
+test('two team feeds without an operator or city calendar do not establish coverage',()=>{let d=data();d.sources.forEach(s=>{if(s.id!=='hapoel'&&s.id!=='maccabi')s.status='error'});assert.equal(P.assess(d,'2026-11-03',now).state,'unknown')});
 test('a nearby club cannot replace stadium coverage',()=>{let d=data();d.sources.forEach(s=>s.status='error');d.sources.push({id:'haoman',publisher:'haoman',status:'ok',last_success:'2026-11-02T11:55:00Z'});assert.equal(P.assess(d,'2026-11-03',now).state,'unknown')});
 test('actual distant planned fixtures still prevent a green day',()=>assert.equal(P.assess(data([game({d:'2027-02-01',start:null,end:null,k:'',c:false})]),'2027-02-01',now).state,'busy'));
 test('dates beyond the supported year remain unknown',()=>assert.equal(P.assess(data(),'2028-02-01',now).state,'unknown'));
