@@ -9,7 +9,11 @@ def git(*args):
     return subprocess.run(['git', *args], check=True, capture_output=True, text=True, timeout=45).stdout.strip()
 
 
-def persist(attempts=3, delay=time.sleep):
+# Runner network blips (e.g. 'Failed to connect to github.com') can last longer than a few seconds.
+RETRY_DELAYS = (10, 20, 40, 80)
+
+
+def persist(attempts=len(RETRY_DELAYS) + 1, delay=time.sleep):
     base = git('rev-parse', 'HEAD')
     git('config', 'user.name', 'parking-bot')
     git('config', 'user.email', 'parking-bot@users.noreply.github.com')
@@ -39,7 +43,7 @@ def persist(attempts=3, delay=time.sleep):
             return 'saved'
         except (subprocess.SubprocessError, OSError):
             if attempt + 1 < attempts:
-                delay(2 ** (attempt + 1))
+                delay(RETRY_DELAYS[min(attempt, len(RETRY_DELAYS) - 1)])
     raise RuntimeError('Snapshot persistence failed after bounded retries; website deployment is independent')
 
 
@@ -47,7 +51,7 @@ if __name__ == '__main__':
     try:
         outcome = persist()
     except Exception:
-        print('::error::Could not save the source snapshot after three attempts. Website was already deployed.')
+        print('::error::Could not save the source snapshot after five attempts over about 2.5 minutes. Website was already deployed.')
         if os.environ.get('GITHUB_STEP_SUMMARY'):
             with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as output:
                 output.write('Source backup FAILED after retries. Website deployment already succeeded. The source-snapshot artifact is retained for recovery.\n')
