@@ -1,8 +1,8 @@
 {
   "stadium_sports": {
     "status": "ok",
-    "checked_at": "2026-12-21T06:22:32+00:00",
-    "last_success": "2026-12-21T06:22:32+00:00",
+    "checked_at": "2026-12-21T13:53:00+00:00",
+    "last_success": "2026-12-21T13:53:00+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -470,7 +470,7 @@
       },
       {
         "native_id": "332D3E36-0AEE-4A16-ADC5-33FFD1143181",
-        "d": "2026-12-26",
+        "d": "2026-12-27",
         "k": "20:00",
         "title": "גביע המדינה סיבוב ח-מכבי ת\"א-הפועל ת\"א",
         "venue": "אצטדיון בלומפילד",
@@ -491,12 +491,12 @@
         "source": "stadium_sports"
       },
       {
-        "native_id": "840A653C-4E7D-4E88-A04F-7A4D0748F3D7",
+        "native_id": "704ADC90-BC13-4DE7-B509-CF2B2E699E97",
         "d": "2027-01-04",
         "k": "20:30",
-        "title": "הפועל ת\"א-מכבי ת\"א",
+        "title": "הפועל ת\"א- מכבי ת\"א",
         "venue": "אצטדיון בלומפילד",
-        "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/הפועל-ת-א-מכבי-ת-א-2",
+        "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/הפועל-ת-א-מכבי-ת-א-3",
         "cancelled": false,
         "tentative": false,
         "source": "stadium_sports"
@@ -505,8 +505,8 @@
   },
   "stadium_culture": {
     "status": "ok",
-    "checked_at": "2026-12-21T06:22:32+00:00",
-    "last_success": "2026-12-21T06:22:32+00:00",
+    "checked_at": "2026-12-21T13:53:00+00:00",
+    "last_success": "2026-12-21T13:53:00+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -580,8 +580,8 @@
   },
   "hapoel": {
     "status": "ok",
-    "checked_at": "2026-12-21T13:49:01+00:00",
-    "last_success": "2026-12-21T13:49:01+00:00",
+    "checked_at": "2026-12-21T13:54:04+00:00",
+    "last_success": "2026-12-21T13:54:04+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -721,8 +721,8 @@
   },
   "maccabi": {
     "status": "ok",
-    "checked_at": "2026-12-21T06:22:32+00:00",
-    "last_success": "2026-12-21T06:22:32+00:00",
+    "checked_at": "2026-12-21T13:53:00+00:00",
+    "last_success": "2026-12-21T13:53:00+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -873,11 +873,22 @@
   },
   "city": {
     "status": "ok",
-    "checked_at": "2026-12-21T06:22:32+00:00",
-    "last_success": "2026-12-21T06:22:32+00:00",
+    "checked_at": "2026-12-21T13:53:00+00:00",
+    "last_success": "2026-12-21T13:53:00+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
+      {
+        "native_id": "37235",
+        "d": "2026-12-27",
+        "k": "20:00",
+        "title": "הפועל תל־אביב – מכבי תל־אביב | גביע המדינה",
+        "venue": "אצטדיון בלומפילד",
+        "url": "https://sportlv.co.il/event/%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%9e%d7%9b%d7%91%d7%99-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%92%d7%91%d7%99%d7%a2-%d7%94%d7%9e%d7%93/",
+        "cancelled": false,
+        "tentative": false,
+        "source": "city"
+      },
       {
         "native_id": "37238",
         "d": "2026-12-30",
@@ -885,6 +896,17 @@
         "title": "מכבי תל־אביב – הפועל באר שבע",
         "venue": "אצטדיון בלומפילד",
         "url": "https://sportlv.co.il/event/%d7%9e%d7%9b%d7%91%d7%99-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%91%d7%90%d7%a8-%d7%a9%d7%91%d7%a2/",
+        "cancelled": false,
+        "tentative": false,
+        "source": "city"
+      },
+      {
+        "native_id": "37350",
+        "d": "2027-01-04",
+        "k": "20:30",
+        "title": "הפועל תל־אביב – מכבי תל־אביב",
+        "venue": "אצטדיון בלומפילד",
+        "url": "https://sportlv.co.il/event/%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%9e%d7%9b%d7%91%d7%99-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91/",
         "cancelled": false,
         "tentative": false,
         "source": "city"
