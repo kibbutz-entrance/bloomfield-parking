@@ -1,8 +1,8 @@
 {
   "stadium_sports": {
     "status": "ok",
-    "checked_at": "2026-12-22T03:53:22+00:00",
-    "last_success": "2026-12-22T03:53:22+00:00",
+    "checked_at": "2026-12-22T11:27:28+00:00",
+    "last_success": "2026-12-22T11:27:28+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -505,8 +505,8 @@
   },
   "stadium_culture": {
     "status": "ok",
-    "checked_at": "2026-12-22T03:53:22+00:00",
-    "last_success": "2026-12-22T03:53:22+00:00",
+    "checked_at": "2026-12-22T11:27:28+00:00",
+    "last_success": "2026-12-22T11:27:28+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -580,8 +580,8 @@
   },
   "hapoel": {
     "status": "ok",
-    "checked_at": "2026-12-22T03:53:22+00:00",
-    "last_success": "2026-12-22T03:53:22+00:00",
+    "checked_at": "2026-12-22T11:27:28+00:00",
+    "last_success": "2026-12-22T11:27:28+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -721,8 +721,8 @@
   },
   "maccabi": {
     "status": "ok",
-    "checked_at": "2026-12-22T03:53:22+00:00",
-    "last_success": "2026-12-22T03:53:22+00:00",
+    "checked_at": "2026-12-22T11:27:28+00:00",
+    "last_success": "2026-12-22T11:27:28+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -862,8 +862,8 @@
   },
   "city": {
     "status": "ok",
-    "checked_at": "2026-12-22T03:53:22+00:00",
-    "last_success": "2026-12-22T03:53:22+00:00",
+    "checked_at": "2026-12-22T11:27:28+00:00",
+    "last_success": "2026-12-22T11:27:28+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
