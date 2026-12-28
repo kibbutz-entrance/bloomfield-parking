@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "updated": "2026-12-28T08:00:22+00:00",
-  "last_attempt": "2026-12-28T08:00:22+00:00",
+  "updated": "2026-12-28T18:56:35+00:00",
+  "last_attempt": "2026-12-28T18:56:35+00:00",
   "timezone": "Asia/Jerusalem",
   "fresh_hours": 2,
   "coverage": {
@@ -18,13 +18,13 @@
       "url": "https://www.sportpalace.co.il/index.php?id=10&option=com_dpcalendar&task=ical.download",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-28T08:00:22+00:00",
-      "last_success": "2026-12-28T08:00:22+00:00",
+      "checked_at": "2026-12-28T18:56:35+00:00",
+      "last_success": "2026-12-28T18:56:35+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "stadium",
       "scope": "stadium",
-      "events_count": 45
+      "events_count": 46
     },
     {
       "id": "stadium_culture",
@@ -32,8 +32,8 @@
       "url": "https://www.sportpalace.co.il/index.php?id=11&option=com_dpcalendar&task=ical.download",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-28T08:00:22+00:00",
-      "last_success": "2026-12-28T08:00:22+00:00",
+      "checked_at": "2026-12-28T18:56:35+00:00",
+      "last_success": "2026-12-28T18:56:35+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "stadium",
@@ -46,8 +46,8 @@
       "url": "https://www.htafc.co.il/",
       "required": false,
       "status": "ok",
-      "checked_at": "2026-12-28T08:00:22+00:00",
-      "last_success": "2026-12-28T08:00:22+00:00",
+      "checked_at": "2026-12-28T18:56:35+00:00",
+      "last_success": "2026-12-28T18:56:35+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "hapoel",
@@ -60,8 +60,8 @@
       "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-28T08:00:22+00:00",
-      "last_success": "2026-12-28T08:00:22+00:00",
+      "checked_at": "2026-12-28T18:56:35+00:00",
+      "last_success": "2026-12-28T18:56:35+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "maccabi",
@@ -74,8 +74,8 @@
       "url": "https://sportlv.co.il/wp-json/tribe/events/v1/events",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-28T08:00:22+00:00",
-      "last_success": "2026-12-28T08:00:22+00:00",
+      "checked_at": "2026-12-28T18:56:35+00:00",
+      "last_success": "2026-12-28T18:56:35+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "city",
@@ -115,7 +115,7 @@
         {
           "source": "stadium_sports",
           "publisher": "stadium",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2026-12-30",
           "time": "20:30",
@@ -127,7 +127,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2026-12-30",
           "time": "20:30",
@@ -139,7 +139,7 @@
         {
           "source": "city",
           "publisher": "city",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2026-12-30",
           "time": "20:30",
@@ -186,7 +186,7 @@
         {
           "source": "stadium_sports",
           "publisher": "stadium",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-01-04",
           "time": "20:30",
@@ -198,7 +198,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-01-04",
           "time": "20:30",
@@ -210,7 +210,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-01-04",
           "time": "20:30",
@@ -222,7 +222,7 @@
         {
           "source": "city",
           "publisher": "city",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-01-04",
           "time": "20:30",
@@ -237,14 +237,14 @@
       "verification": "cross_checked"
     },
     {
-      "id": "4f731714a3b6cf27",
-      "d": "2027-01-09",
-      "k": "",
-      "s": "",
-      "e": "",
-      "start": null,
-      "end": null,
-      "c": false,
+      "id": "b7817230ab4dc0c0",
+      "d": "2027-01-10",
+      "k": "20:30",
+      "s": "17:30",
+      "e": "23:00",
+      "start": "2027-01-10T17:30:00+02:00",
+      "end": "2027-01-10T23:00:00+02:00",
+      "c": true,
       "conflict": false,
       "venue_unconfirmed": false,
       "t": {
@@ -263,19 +263,19 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
-          "date": "2027-01-09",
-          "time": "",
+          "date": "2027-01-10",
+          "time": "20:30",
           "venue": "בלומפילד",
-          "tentative": true,
+          "tentative": false,
           "cancelled": false,
           "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/"
         }
       ],
       "ignored_cached_sources": [],
-      "independent_publishers": 0,
-      "verification": "planned"
+      "independent_publishers": 1,
+      "verification": "official"
     },
     {
       "id": "d283dbcb78eeec73",
@@ -289,22 +289,36 @@
       "conflict": false,
       "venue_unconfirmed": false,
       "t": {
-        "he": "הפועל תל אביב – מכבי פ\"ת",
+        "he": "שמינית גביע המדינה הפועל ת\"א-מכבי פ\"ת",
         "en": "Hapoel Tel Aviv vs Maccabi Petah Tikva"
       },
       "sources": [
-        "hapoel"
+        "hapoel",
+        "stadium_sports"
       ],
       "references": [
-        "https://www.htafc.co.il/"
+        "https://www.htafc.co.il/",
+        "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/שמינית-גביע-המדינה-הפועל-ת-א-מכבי-פ-ת"
       ],
       "kind": "sport",
-      "venue": "בלומפילד",
+      "venue": "אצטדיון בלומפילד",
       "evidence": [
+        {
+          "source": "stadium_sports",
+          "publisher": "stadium",
+          "observed_at": "2026-12-28T18:56:35+00:00",
+          "current": true,
+          "date": "2027-01-13",
+          "time": "",
+          "venue": "אצטדיון בלומפילד",
+          "tentative": true,
+          "cancelled": false,
+          "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/שמינית-גביע-המדינה-הפועל-ת-א-מכבי-פ-ת"
+        },
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-01-13",
           "time": "",
@@ -345,7 +359,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-01-16",
           "time": "",
@@ -360,14 +374,14 @@
       "verification": "planned"
     },
     {
-      "id": "b350f5dd9d7e63f6",
-      "d": "2027-01-23",
-      "k": "",
-      "s": "",
-      "e": "",
-      "start": null,
-      "end": null,
-      "c": false,
+      "id": "5da77e86adfb7d29",
+      "d": "2027-01-25",
+      "k": "20:30",
+      "s": "17:30",
+      "e": "23:00",
+      "start": "2027-01-25T17:30:00+02:00",
+      "end": "2027-01-25T23:00:00+02:00",
+      "c": true,
       "conflict": false,
       "venue_unconfirmed": false,
       "t": {
@@ -386,19 +400,19 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
-          "date": "2027-01-23",
-          "time": "",
+          "date": "2027-01-25",
+          "time": "20:30",
           "venue": "בלומפילד",
-          "tentative": true,
+          "tentative": false,
           "cancelled": false,
           "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/"
         }
       ],
       "ignored_cached_sources": [],
-      "independent_publishers": 0,
-      "verification": "planned"
+      "independent_publishers": 1,
+      "verification": "official"
     },
     {
       "id": "c325dfece4ef6dcc",
@@ -427,7 +441,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-01-30",
           "time": "",
@@ -468,7 +482,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-02-06",
           "time": "",
@@ -509,7 +523,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-02-13",
           "time": "",
@@ -550,7 +564,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-02-20",
           "time": "",
@@ -591,7 +605,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-02-27",
           "time": "",
@@ -632,7 +646,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-28T08:00:22+00:00",
+          "observed_at": "2026-12-28T18:56:35+00:00",
           "current": true,
           "date": "2027-03-06",
           "time": "",

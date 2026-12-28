@@ -1,8 +1,8 @@
 {
   "stadium_sports": {
     "status": "ok",
-    "checked_at": "2026-12-28T08:00:22+00:00",
-    "last_success": "2026-12-28T08:00:22+00:00",
+    "checked_at": "2026-12-28T18:56:35+00:00",
+    "last_success": "2026-12-28T18:56:35+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -500,13 +500,24 @@
         "cancelled": false,
         "tentative": false,
         "source": "stadium_sports"
+      },
+      {
+        "native_id": "C2B9F717-FF5D-49AE-84F5-38776AE4A989",
+        "d": "2027-01-13",
+        "k": "",
+        "title": "שמינית גביע המדינה הפועל ת\"א-מכבי פ\"ת",
+        "venue": "אצטדיון בלומפילד",
+        "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/שמינית-גביע-המדינה-הפועל-ת-א-מכבי-פ-ת",
+        "cancelled": false,
+        "tentative": true,
+        "source": "stadium_sports"
       }
     ]
   },
   "stadium_culture": {
     "status": "ok",
-    "checked_at": "2026-12-28T08:00:22+00:00",
-    "last_success": "2026-12-28T08:00:22+00:00",
+    "checked_at": "2026-12-28T18:56:35+00:00",
+    "last_success": "2026-12-28T18:56:35+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -580,8 +591,8 @@
   },
   "hapoel": {
     "status": "ok",
-    "checked_at": "2026-12-28T08:00:22+00:00",
-    "last_success": "2026-12-28T08:00:22+00:00",
+    "checked_at": "2026-12-28T18:56:35+00:00",
+    "last_success": "2026-12-28T18:56:35+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -721,8 +732,8 @@
   },
   "maccabi": {
     "status": "ok",
-    "checked_at": "2026-12-28T08:00:22+00:00",
-    "last_success": "2026-12-28T08:00:22+00:00",
+    "checked_at": "2026-12-28T18:56:35+00:00",
+    "last_success": "2026-12-28T18:56:35+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -750,34 +761,34 @@
       },
       {
         "native_id": "",
-        "d": "2027-01-09",
-        "k": "",
+        "d": "2027-01-10",
+        "k": "20:30",
         "title": "מכבי תל אביב – מכבי נתניה",
         "venue": "בלומפילד",
         "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/",
-        "tentative": true,
+        "tentative": false,
         "cancelled": false,
         "source": "maccabi"
       },
       {
         "native_id": "",
         "d": "2027-01-16",
-        "k": "",
+        "k": "19:30",
         "title": "מכבי תל אביב – בני סכנין",
         "venue": "דוחא",
         "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/",
-        "tentative": true,
+        "tentative": false,
         "cancelled": false,
         "source": "maccabi"
       },
       {
         "native_id": "",
-        "d": "2027-01-23",
-        "k": "",
+        "d": "2027-01-25",
+        "k": "20:30",
         "title": "מכבי תל אביב – בית\"ר ירושלים",
         "venue": "בלומפילד",
         "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/",
-        "tentative": true,
+        "tentative": false,
         "cancelled": false,
         "source": "maccabi"
       },
@@ -851,8 +862,8 @@
   },
   "city": {
     "status": "ok",
-    "checked_at": "2026-12-28T08:00:22+00:00",
-    "last_success": "2026-12-28T08:00:22+00:00",
+    "checked_at": "2026-12-28T18:56:35+00:00",
+    "last_success": "2026-12-28T18:56:35+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
