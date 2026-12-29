@@ -1,8 +1,8 @@
 {
   "stadium_sports": {
     "status": "ok",
-    "checked_at": "2026-12-29T02:21:28+00:00",
-    "last_success": "2026-12-29T02:21:28+00:00",
+    "checked_at": "2026-12-29T09:59:29+00:00",
+    "last_success": "2026-12-29T09:59:29+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -502,22 +502,55 @@
         "source": "stadium_sports"
       },
       {
+        "native_id": "0EE8883C-74D4-4F98-B896-638E6242199E",
+        "d": "2027-01-10",
+        "k": "20:30",
+        "title": "מכבי ת\"א- מכבי נתניה ",
+        "venue": "אצטדיון בלומפילד",
+        "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/מכבי-ת-א-מכבי-נתניה",
+        "cancelled": false,
+        "tentative": false,
+        "source": "stadium_sports"
+      },
+      {
         "native_id": "C2B9F717-FF5D-49AE-84F5-38776AE4A989",
-        "d": "2027-01-13",
-        "k": "",
+        "d": "2027-01-12",
+        "k": "20:00",
         "title": "שמינית גביע המדינה הפועל ת\"א-מכבי פ\"ת",
         "venue": "אצטדיון בלומפילד",
         "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/שמינית-גביע-המדינה-הפועל-ת-א-מכבי-פ-ת",
         "cancelled": false,
-        "tentative": true,
+        "tentative": false,
+        "source": "stadium_sports"
+      },
+      {
+        "native_id": "1AC61914-11A7-4829-B9E2-3F572F313CE0",
+        "d": "2027-01-16",
+        "k": "15:00",
+        "title": "הפועל ת\"א-הפועל ק\"ש",
+        "venue": "אצטדיון בלומפילד",
+        "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/הפועל-ת-א-הפועל-ק-ש",
+        "cancelled": false,
+        "tentative": false,
+        "source": "stadium_sports"
+      },
+      {
+        "native_id": "8D9AC63C-F58F-44CD-A0CF-9A53AD268F19",
+        "d": "2027-01-25",
+        "k": "20:30",
+        "title": "מכבי ת\"א-בית\"ר ירושלים",
+        "venue": "אצטדיון בלומפילד",
+        "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/מכבי-ת-א-בית-ר-ירושלים-2",
+        "cancelled": false,
+        "tentative": false,
         "source": "stadium_sports"
       }
     ]
   },
   "stadium_culture": {
     "status": "ok",
-    "checked_at": "2026-12-29T02:21:28+00:00",
-    "last_success": "2026-12-29T02:21:28+00:00",
+    "checked_at": "2026-12-29T09:59:29+00:00",
+    "last_success": "2026-12-29T09:59:29+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -591,8 +624,8 @@
   },
   "hapoel": {
     "status": "ok",
-    "checked_at": "2026-12-29T02:21:28+00:00",
-    "last_success": "2026-12-29T02:21:28+00:00",
+    "checked_at": "2026-12-29T09:59:29+00:00",
+    "last_success": "2026-12-29T09:59:29+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -732,8 +765,8 @@
   },
   "maccabi": {
     "status": "ok",
-    "checked_at": "2026-12-29T02:21:28+00:00",
-    "last_success": "2026-12-29T02:21:28+00:00",
+    "checked_at": "2026-12-29T09:59:29+00:00",
+    "last_success": "2026-12-29T09:59:29+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -862,8 +895,8 @@
   },
   "city": {
     "status": "ok",
-    "checked_at": "2026-12-29T02:21:28+00:00",
-    "last_success": "2026-12-29T02:21:28+00:00",
+    "checked_at": "2026-12-29T09:59:29+00:00",
+    "last_success": "2026-12-29T09:59:29+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -885,6 +918,17 @@
         "title": "הפועל תל־אביב – מכבי תל־אביב",
         "venue": "אצטדיון בלומפילד",
         "url": "https://sportlv.co.il/event/%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%9e%d7%9b%d7%91%d7%99-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91/",
+        "cancelled": false,
+        "tentative": false,
+        "source": "city"
+      },
+      {
+        "native_id": "37424",
+        "d": "2027-01-12",
+        "k": "20:00",
+        "title": "הפועל תל־אביב – מכבי פתח תקווה | גביע המדינה",
+        "venue": "אצטדיון בלומפילד",
+        "url": "https://sportlv.co.il/event/%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%9e%d7%9b%d7%91%d7%99-%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94-%d7%92%d7%91%d7%99%d7%a2-%d7%94%d7%9e/",
         "cancelled": false,
         "tentative": false,
         "source": "city"

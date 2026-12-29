@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "updated": "2026-12-29T02:21:28+00:00",
-  "last_attempt": "2026-12-29T02:21:28+00:00",
+  "updated": "2026-12-29T09:59:29+00:00",
+  "last_attempt": "2026-12-29T09:59:29+00:00",
   "timezone": "Asia/Jerusalem",
   "fresh_hours": 2,
   "coverage": {
@@ -18,13 +18,13 @@
       "url": "https://www.sportpalace.co.il/index.php?id=10&option=com_dpcalendar&task=ical.download",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-29T02:21:28+00:00",
-      "last_success": "2026-12-29T02:21:28+00:00",
+      "checked_at": "2026-12-29T09:59:29+00:00",
+      "last_success": "2026-12-29T09:59:29+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "stadium",
       "scope": "stadium",
-      "events_count": 46
+      "events_count": 49
     },
     {
       "id": "stadium_culture",
@@ -32,8 +32,8 @@
       "url": "https://www.sportpalace.co.il/index.php?id=11&option=com_dpcalendar&task=ical.download",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-29T02:21:28+00:00",
-      "last_success": "2026-12-29T02:21:28+00:00",
+      "checked_at": "2026-12-29T09:59:29+00:00",
+      "last_success": "2026-12-29T09:59:29+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "stadium",
@@ -46,8 +46,8 @@
       "url": "https://www.htafc.co.il/",
       "required": false,
       "status": "ok",
-      "checked_at": "2026-12-29T02:21:28+00:00",
-      "last_success": "2026-12-29T02:21:28+00:00",
+      "checked_at": "2026-12-29T09:59:29+00:00",
+      "last_success": "2026-12-29T09:59:29+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "hapoel",
@@ -60,8 +60,8 @@
       "url": "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-29T02:21:28+00:00",
-      "last_success": "2026-12-29T02:21:28+00:00",
+      "checked_at": "2026-12-29T09:59:29+00:00",
+      "last_success": "2026-12-29T09:59:29+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "maccabi",
@@ -74,13 +74,13 @@
       "url": "https://sportlv.co.il/wp-json/tribe/events/v1/events",
       "required": true,
       "status": "ok",
-      "checked_at": "2026-12-29T02:21:28+00:00",
-      "last_success": "2026-12-29T02:21:28+00:00",
+      "checked_at": "2026-12-29T09:59:29+00:00",
+      "last_success": "2026-12-29T09:59:29+00:00",
       "last_success_status": "ok",
       "unresolved_items": 0,
       "publisher": "city",
       "scope": "stadium",
-      "events_count": 2
+      "events_count": 3
     }
   ],
   "games": [
@@ -115,7 +115,7 @@
         {
           "source": "stadium_sports",
           "publisher": "stadium",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2026-12-30",
           "time": "20:30",
@@ -127,7 +127,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2026-12-30",
           "time": "20:30",
@@ -139,7 +139,7 @@
         {
           "source": "city",
           "publisher": "city",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2026-12-30",
           "time": "20:30",
@@ -186,7 +186,7 @@
         {
           "source": "stadium_sports",
           "publisher": "stadium",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-01-04",
           "time": "20:30",
@@ -198,7 +198,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-01-04",
           "time": "20:30",
@@ -210,7 +210,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-01-04",
           "time": "20:30",
@@ -222,7 +222,7 @@
         {
           "source": "city",
           "publisher": "city",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-01-04",
           "time": "20:30",
@@ -248,22 +248,36 @@
       "conflict": false,
       "venue_unconfirmed": false,
       "t": {
-        "he": "מכבי תל אביב – מכבי נתניה",
+        "he": "מכבי ת\"א- מכבי נתניה ",
         "en": "Maccabi Tel Aviv vs Maccabi Netanya"
       },
       "sources": [
-        "maccabi"
+        "maccabi",
+        "stadium_sports"
       ],
       "references": [
-        "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/"
+        "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/",
+        "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/מכבי-ת-א-מכבי-נתניה"
       ],
       "kind": "sport",
-      "venue": "בלומפילד",
+      "venue": "אצטדיון בלומפילד",
       "evidence": [
+        {
+          "source": "stadium_sports",
+          "publisher": "stadium",
+          "observed_at": "2026-12-29T09:59:29+00:00",
+          "current": true,
+          "date": "2027-01-10",
+          "time": "20:30",
+          "venue": "אצטדיון בלומפילד",
+          "tentative": false,
+          "cancelled": false,
+          "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/מכבי-ת-א-מכבי-נתניה"
+        },
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-01-10",
           "time": "20:30",
@@ -274,8 +288,8 @@
         }
       ],
       "ignored_cached_sources": [],
-      "independent_publishers": 1,
-      "verification": "official"
+      "independent_publishers": 2,
+      "verification": "cross_checked"
     },
     {
       "id": "c299b2e163af6a83",
@@ -285,58 +299,21 @@
       "e": "22:30",
       "start": "2027-01-12T17:00:00+02:00",
       "end": "2027-01-12T22:30:00+02:00",
-      "c": false,
-      "conflict": true,
-      "venue_unconfirmed": false,
-      "t": {
-        "he": "הפועל תל אביב – מכבי פ\"ת",
-        "en": "Hapoel Tel Aviv vs Maccabi Petah Tikva"
-      },
-      "sources": [
-        "hapoel"
-      ],
-      "references": [
-        "https://www.htafc.co.il/"
-      ],
-      "kind": "sport",
-      "venue": "בלומפילד",
-      "evidence": [
-        {
-          "source": "hapoel",
-          "publisher": "hapoel",
-          "observed_at": "2026-12-29T02:21:28+00:00",
-          "current": true,
-          "date": "2027-01-12",
-          "time": "20:00",
-          "venue": "בלומפילד",
-          "tentative": false,
-          "cancelled": false,
-          "url": "https://www.htafc.co.il/"
-        }
-      ],
-      "ignored_cached_sources": [],
-      "independent_publishers": 1,
-      "verification": "conflict"
-    },
-    {
-      "id": "d283dbcb78eeec73",
-      "d": "2027-01-13",
-      "k": "",
-      "s": "",
-      "e": "",
-      "start": null,
-      "end": null,
-      "c": false,
-      "conflict": true,
+      "c": true,
+      "conflict": false,
       "venue_unconfirmed": false,
       "t": {
         "he": "שמינית גביע המדינה הפועל ת\"א-מכבי פ\"ת",
         "en": "Hapoel Tel Aviv vs Maccabi Petah Tikva"
       },
       "sources": [
+        "city",
+        "hapoel",
         "stadium_sports"
       ],
       "references": [
+        "https://sportlv.co.il/event/%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%9e%d7%9b%d7%91%d7%99-%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94-%d7%92%d7%91%d7%99%d7%a2-%d7%94%d7%9e/",
+        "https://www.htafc.co.il/",
         "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/שמינית-גביע-המדינה-הפועל-ת-א-מכבי-פ-ת"
       ],
       "kind": "sport",
@@ -345,19 +322,43 @@
         {
           "source": "stadium_sports",
           "publisher": "stadium",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
-          "date": "2027-01-13",
-          "time": "",
+          "date": "2027-01-12",
+          "time": "20:00",
           "venue": "אצטדיון בלומפילד",
-          "tentative": true,
+          "tentative": false,
           "cancelled": false,
           "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/שמינית-גביע-המדינה-הפועל-ת-א-מכבי-פ-ת"
+        },
+        {
+          "source": "hapoel",
+          "publisher": "hapoel",
+          "observed_at": "2026-12-29T09:59:29+00:00",
+          "current": true,
+          "date": "2027-01-12",
+          "time": "20:00",
+          "venue": "בלומפילד",
+          "tentative": false,
+          "cancelled": false,
+          "url": "https://www.htafc.co.il/"
+        },
+        {
+          "source": "city",
+          "publisher": "city",
+          "observed_at": "2026-12-29T09:59:29+00:00",
+          "current": true,
+          "date": "2027-01-12",
+          "time": "20:00",
+          "venue": "אצטדיון בלומפילד",
+          "tentative": false,
+          "cancelled": false,
+          "url": "https://sportlv.co.il/event/%d7%94%d7%a4%d7%95%d7%a2%d7%9c-%d7%aa%d7%9c%d6%be%d7%90%d7%91%d7%99%d7%91-%d7%9e%d7%9b%d7%91%d7%99-%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94-%d7%92%d7%91%d7%99%d7%a2-%d7%94%d7%9e/"
         }
       ],
       "ignored_cached_sources": [],
-      "independent_publishers": 0,
-      "verification": "conflict"
+      "independent_publishers": 3,
+      "verification": "cross_checked"
     },
     {
       "id": "26703079afc79e69",
@@ -371,22 +372,36 @@
       "conflict": false,
       "venue_unconfirmed": false,
       "t": {
-        "he": "הפועל תל אביב – עירוני קרית שמונה",
+        "he": "הפועל ת\"א-הפועל ק\"ש",
         "en": "Hapoel Tel Aviv vs Ironi Kiryat Shmona"
       },
       "sources": [
-        "hapoel"
+        "hapoel",
+        "stadium_sports"
       ],
       "references": [
-        "https://www.htafc.co.il/"
+        "https://www.htafc.co.il/",
+        "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/הפועל-ת-א-הפועל-ק-ש"
       ],
       "kind": "sport",
       "venue": "אצטדיון בלומפילד",
       "evidence": [
         {
+          "source": "stadium_sports",
+          "publisher": "stadium",
+          "observed_at": "2026-12-29T09:59:29+00:00",
+          "current": true,
+          "date": "2027-01-16",
+          "time": "15:00",
+          "venue": "אצטדיון בלומפילד",
+          "tentative": false,
+          "cancelled": false,
+          "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/הפועל-ת-א-הפועל-ק-ש"
+        },
+        {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-01-16",
           "time": "15:00",
@@ -397,8 +412,8 @@
         }
       ],
       "ignored_cached_sources": [],
-      "independent_publishers": 1,
-      "verification": "official"
+      "independent_publishers": 2,
+      "verification": "cross_checked"
     },
     {
       "id": "5da77e86adfb7d29",
@@ -412,22 +427,36 @@
       "conflict": false,
       "venue_unconfirmed": false,
       "t": {
-        "he": "מכבי תל אביב – בית\"ר ירושלים",
+        "he": "מכבי ת\"א-בית\"ר ירושלים",
         "en": "Maccabi Tel Aviv vs Beitar Jerusalem"
       },
       "sources": [
-        "maccabi"
+        "maccabi",
+        "stadium_sports"
       ],
       "references": [
-        "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/"
+        "https://www.maccabi-tlv.co.il/%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%95%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA/%D7%94%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%94%D7%91%D7%95%D7%92%D7%A8%D7%AA/%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D/",
+        "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/מכבי-ת-א-בית-ר-ירושלים-2"
       ],
       "kind": "sport",
-      "venue": "בלומפילד",
+      "venue": "אצטדיון בלומפילד",
       "evidence": [
+        {
+          "source": "stadium_sports",
+          "publisher": "stadium",
+          "observed_at": "2026-12-29T09:59:29+00:00",
+          "current": true,
+          "date": "2027-01-25",
+          "time": "20:30",
+          "venue": "אצטדיון בלומפילד",
+          "tentative": false,
+          "cancelled": false,
+          "url": "https://www.sportpalace.co.il/tlv-faclities/sport-halls/menora-hall/menorah-mivtachim-hall-events-calendar/מכבי-ת-א-בית-ר-ירושלים-2"
+        },
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-01-25",
           "time": "20:30",
@@ -438,8 +467,8 @@
         }
       ],
       "ignored_cached_sources": [],
-      "independent_publishers": 1,
-      "verification": "official"
+      "independent_publishers": 2,
+      "verification": "cross_checked"
     },
     {
       "id": "c325dfece4ef6dcc",
@@ -468,7 +497,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-01-30",
           "time": "",
@@ -509,7 +538,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-02-06",
           "time": "",
@@ -550,7 +579,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-02-13",
           "time": "",
@@ -591,7 +620,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-02-20",
           "time": "",
@@ -632,7 +661,7 @@
         {
           "source": "maccabi",
           "publisher": "maccabi",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-02-27",
           "time": "",
@@ -673,7 +702,7 @@
         {
           "source": "hapoel",
           "publisher": "hapoel",
-          "observed_at": "2026-12-29T02:21:28+00:00",
+          "observed_at": "2026-12-29T09:59:29+00:00",
           "current": true,
           "date": "2027-03-06",
           "time": "",
