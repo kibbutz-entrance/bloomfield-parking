@@ -1,8 +1,8 @@
 {
   "stadium_sports": {
     "status": "ok",
-    "checked_at": "2027-01-02T05:57:47+00:00",
-    "last_success": "2027-01-02T05:57:47+00:00",
+    "checked_at": "2027-01-02T13:32:23+00:00",
+    "last_success": "2027-01-02T13:32:23+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -549,8 +549,8 @@
   },
   "stadium_culture": {
     "status": "ok",
-    "checked_at": "2027-01-02T05:57:47+00:00",
-    "last_success": "2027-01-02T05:57:47+00:00",
+    "checked_at": "2027-01-02T13:32:23+00:00",
+    "last_success": "2027-01-02T13:32:23+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -624,8 +624,8 @@
   },
   "hapoel": {
     "status": "ok",
-    "checked_at": "2027-01-02T05:57:47+00:00",
-    "last_success": "2027-01-02T05:57:47+00:00",
+    "checked_at": "2027-01-02T13:32:23+00:00",
+    "last_success": "2027-01-02T13:32:23+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
@@ -753,11 +753,11 @@
     ]
   },
   "maccabi": {
-    "status": "ok",
-    "checked_at": "2027-01-02T05:57:47+00:00",
+    "status": "error",
+    "checked_at": "2027-01-02T13:32:23+00:00",
     "last_success": "2027-01-02T05:57:47+00:00",
     "last_success_status": "ok",
-    "unresolved_items": 0,
+    "error": "ValueError: Unrecognized Hebrew fixture date",
     "records": [
       {
         "native_id": "",
@@ -873,8 +873,8 @@
   },
   "city": {
     "status": "ok",
-    "checked_at": "2027-01-02T05:57:47+00:00",
-    "last_success": "2027-01-02T05:57:47+00:00",
+    "checked_at": "2027-01-02T13:32:23+00:00",
+    "last_success": "2027-01-02T13:32:23+00:00",
     "last_success_status": "ok",
     "unresolved_items": 0,
     "records": [
